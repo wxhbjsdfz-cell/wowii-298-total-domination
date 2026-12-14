@@ -13,7 +13,7 @@ Omitting `--online` skips the live GitHub comparison. The normal first build sti
 ## What each check establishes
 
 1. [audit_sources.py](audit_sources.py) uses SHA-256 to check the three modules, the upstream license and the byte range starting with `theorem conjecture298` and ending just before `:= by`. These 343 bytes match the [upstream declaration](https://github.com/google-deepmind/formal-conjectures/blob/eb1bda3cbf965245e2d4eac3dfd770616559b9f3/FormalConjectures/WrittenOnTheWallII/GraphConjecture298.lean) at `eb1bda3cbf965245e2d4eac3dfd770616559b9f3`. With `--online` it also fetches and checks the pinned upstream files. The audit does not substitute for reviewing the surrounding imports, namespaces or definitions.
-2. `lake --wfail build` builds the project. [Wow298.lean](Wow298.lean) calls `Lean.collectAxioms` on 25 named results. The build rejects any transitive axiom outside `propext`, `Classical.choice`, `Quot.sound`. This includes any use of `sorryAx`. The pinned definition file contains an upstream `proof_wanted` request about annihilation numbers. Our argument never invokes it and proves the equivalence directly.
+2. `lake --wfail build` builds the project. [Wow298.lean](Wow298.lean) calls `Lean.collectAxioms` on 29 named results. The build rejects any transitive axiom outside `propext`, `Classical.choice`, `Quot.sound`. This includes any use of `sorryAx`. The pinned definition file contains an upstream `proof_wanted` request about annihilation numbers. Our argument never invokes it and proves the equivalence directly.
 3. `lake env leanchecker -v Wow298` replays local declarations. `lake env leanchecker --fresh -v Wow298` replays from a fresh environment. Both use Lean's kernel. These runs do not supply external peer review or an independent checker implementation.
 
 ## Reading order
@@ -28,8 +28,9 @@ Omitting `--online` skips the live GitHub comparison. The normal first build sti
 | Lemma 5, equations (2) and (3) | [Budget](Wow298/Budget.lean) | `full_bound`, `budget_test`, `annihilation_upper`, `edge_leaf_iff` |
 | Corollary 2 | [Main](Wow298/Main.lean) | `WrittenOnTheWallII.GraphConjecture298.conjecture298` and `sorted_prefix_version`, plus `universal`, `four_multiple`, `corollary299` |
 | Theorem 1 | [Sharpness](Wow298/Sharpness.lean) | `bound_of_cycle_copy`, `cycle_sharp`, `cycle_length_iff`. The last theorem uses Mathlib's graph containment on small types. The bound works at any universe level. |
+| Companion paper, Section 2 | [Movable](Wow298/Movable.lean) | `movable_defect`, `proper_odd_cycle`, `odd_cycle_exception_iff`, `bound_of_triangle`. The first lemma is stated inside the host, with $k=b-1$ other possible defects. |
 
-The proof is independent of Python, the numerical census and all PDF files. Algorithm running times and the experimental counts are not formalized. The paper uses open neighbourhoods throughout. In the four-cycle predicate there are four required adjacencies, six inequalities between labels and no restrictions on the two diagonals.
+The full equality classification and the host construction of the companion paper are not formalized. The proof is independent of Python, the numerical census and all PDF files. Algorithm running times and the experimental counts are not formalized. The paper uses open neighbourhoods throughout. In the four-cycle predicate there are four required adjacencies, six inequalities between labels and no restrictions on the two diagonals.
 
 ## Recorded run
 

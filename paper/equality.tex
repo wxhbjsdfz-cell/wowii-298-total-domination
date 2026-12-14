@@ -1,0 +1,499 @@
+\documentclass[11pt,a4paper]{article}
+\input{style}
+\renewcommand{\headertext}{When total domination exceeds annihilation}
+\newcommand{\pathcaption}{Marked path \(P_6\)}
+\newcommand{\cyclecaption}{Two replacements}
+\newcommand{\gap}{\varepsilon}
+\hypersetup{pdftitle={When does total domination exceed the annihilation number?},
+ pdfsubject={Equality in the total domination bound and forcing subgraphs}}
+\begin{document}
+\paperheading{Graffiti.pc 298 \enspace\textperiodcentered\enspace Companion paper}%
+  {When does total domination exceed\\the annihilation number?}%
+  {Proofs and algorithms}
+
+\begin{paperabstract}
+We characterize connected graphs with \(\gt=a+1\) and connected
+subgraphs that force \(\gt\le a\) in every host. Besides cycles and
+certain theta graphs, equality examples come from trees by replacing
+leaves with pendant cycles. This answers questions on cactus graphs,
+block graphs and quasi-trees. Both recognition tests take linear time.
+The new classification has a written proof and computational checks.
+\end{paperabstract}
+
+\section{The three families}
+All graphs are finite, simple and undirected. Unless otherwise specified,
+\(G\) is connected with \(n\ge3\) vertices, \(m\) edges and \(\ell\) leaves.
+The total domination number \(\gt\) is the smallest size of a set meeting
+every open neighbourhood. The annihilation number \(a\) is the longest
+prefix length of the nondecreasing degree sequence with sum at most \(m\).
+Call a graph \emph{exceptional} if \(\gt>a\), equivalently if \(\gt=a+1\)
+by \cite{first,geb}.
+
+A tree of order at least three has an \emph{admissible marking} if all
+leaves are marked, vertices of degree at least three are unmarked, and
+every vertex has exactly one marked neighbour. A \emph{replacement}
+deletes a leaf and attaches a fresh cycle of length \(4k+2\), \(k\ge1\),
+by identifying one of its vertices with the former neighbour of the leaf.
+
+\begin{theorem}[Classification]\label{t:all}
+The exceptional graphs are precisely the following.
+\begin{enumerate}
+\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+\item A cycle \(C_r\) with \(4\nmid r\).
+\item A theta graph formed by three distinct, internally disjoint paths
+between two vertices, each of length \(1\) modulo four.
+\item A tree with an admissible marking, with any subset of its leaves
+replaced as above, possibly none.
+\end{enumerate}
+\end{theorem}
+
+\input{replace}
+\noindent{\small\textbf{Figure 1.} Replacing both leaves of \(P_6\) with hexagons.
+The filled vertices give minimum total dominating sets of sizes four and eight.}
+
+\clearpage
+\section{How one extra edge changes the bound}
+The main paper \cite{first} supplies two tools. We state them here to
+make clear what is used. Define
+\[
+ \gap(G)=2\gt(G)-m-\ell .
+\]
+By its equation (3),
+\begin{equation}\label{e:sign}
+ G\text{ is exceptional}\quad\Longleftrightarrow\quad\gap(G)>0 .
+\end{equation}
+This step uses the full degree estimate originating in \cite{geb}.
+The cycle case of Theorem~\ref{t:all} follows from \cite[Theorem 1]{first}.
+In particular, an exceptional graph contains no cycle whose length is
+divisible by four, even as a non-induced subgraph.
+
+\subsection{A movable defect}
+In a binary colouring of a graph, call a vertex \emph{defective} if it
+cannot see both colours among its neighbours. The seed extension lemma
+of \cite{first} gives, for a nonempty coloured set \(S\) with \(e(S)\)
+internal edges and an exempt subset \(B\),
+\begin{equation}\label{e:ext}
+ \gap(G)\le |S|+|B|-e(S).
+\end{equation}
+Outside \(B\), each vertex of \(S\) of final degree at least two must
+see both colours inside \(S\), with at most one exception. This exception
+must have exactly one neighbour inside \(S\). Allowing that last vertex
+is essential in the next argument.
+
+\begin{lemma}\label{l:move}
+Let \(F\) be connected with minimum degree at least two and
+\(b=|E(F)|-|V(F)|+1\). Suppose that for every \(x\in V(F)\) there
+is a colouring of \(F\) with at most \(b\) defects, including \(x\).
+Every connected graph properly containing \(F\) satisfies \(\gt\le a\).
+\end{lemma}
+\begin{proof}
+Put \(S=V(F)\). If \(G[S]\) has an extra edge, exempt the at most \(b\)
+defects. The right side of \eqref{e:ext} is at most zero, since extra
+edges cannot create defects. Otherwise choose \(z\notin S\) adjacent
+to \(x\in S\). Make \(x\) defective and give \(z\) the missing colour.
+Exempt the other at most \(b-1\) defects. Let \(t=|N(z)\cap S|\).
+If \(t=1\), the new vertex \(z\) is the one allowed exception if needed.
+If \(t\ge2\), also exempt \(z\). The enlarged right side is at most
+\[
+ (|S|+1)+(b-1)+[t\ge2]-(|E(F)|+t)=1+[t\ge2]-t\le0.
+\]
+Now use \eqref{e:sign}.
+\end{proof}
+
+An odd cycle has \(b=1\). The repeating pattern \(0011\) leaves a single
+defect at the join, and rotation puts it anywhere. Thus an exceptional
+graph containing an odd cycle must itself be that cycle. It remains to
+consider graphs all of whose cycles have length \(2\) modulo four.
+
+For example, take a triangle with a single additional path attached at
+\(x\). Give the two other vertices colour zero and \(x\) colour one.
+Now \(x\) is the sole defect. Giving the first vertex of the path colour
+one fixes it immediately, regardless of the rest of the path.
+
+\clearpage
+\section{The theta case}\label{s:theta}
+Assume first that every cycle has length \(2\) modulo four.
+Call the paths of a theta graph its arms, with common endpoints \(u,v\).
+Every pair of arm lengths sums to \(2\) modulo four. Subtracting
+these congruences shows that the three lengths are congruent and odd.
+These two possibilities require different domination counts.
+\linkdoi{10.1016/j.amc.2020.125240}{Yue, Zhu and Wei} proved the
+\(a+1\) bound for generalized theta graphs. We determine when the extra
+one is necessary for three arms.
+
+\begin{lemma}\label{l:theta}
+If an exceptional graph contains a theta graph, it is the theta graph
+itself, with all three lengths congruent to \(1\) modulo four. Every such
+theta graph is exceptional.
+\end{lemma}
+\begin{proof}
+First consider either common residue. Colour \(u,v\) with zero.
+On each arm \(p_0=u,\ldots,p_L=v\) impose
+\(c(p_{i+2})=1-c(p_i)\). Since \(L\) is odd, the even positions are
+determined from \(u\) and the odd ones from \(v\). Every internal vertex
+sees both colours. The neighbours supplied to each endpoint have a common
+colour, zero for \(L\equiv1\) and one for \(L\equiv3\). Thus there are
+two defects, at \(u,v\).
+
+To move one defect to an internal \(p_j\), flip the following positions
+on its arm, leaving the endpoints unchanged. The positions to flip are
+\[
+ \begin{cases}
+  1,3,\ldots,j-1 & j\text{ even},\\
+  j+1,j+3,\ldots,L-1 & j\text{ odd}.
+ \end{cases}
+\]
+The distance-two rule now fails only across \(p_j\). One endpoint
+has acquired both colours. We still have two defects and the theta has
+\(b=2\). Lemma~\ref{l:move} rules out every proper connected supergraph.
+
+Suppose the lengths are \(4k_i+3\), and let \(K=\sum_i k_i\).
+Choose \(u,v\) and positions \(4j-1,4j\) for \(1\le j\le k_i\) on
+arm \(i\). Every internal vertex is dominated, also when \(k_i=0\).
+Add the first and last internal vertices of one arm to dominate
+\(u,v\). This uses \(2K+4\) vertices and \(m=4K+9\), so \(\gap<0\).
+
+Finally take lengths \(4k_i+1\) and again put \(K=\sum_i k_i\).
+Now \(m=4K+3\). In any total dominating set, \(u\) together with the
+even internal positions contains at least \(K+1\) chosen vertices.
+Indeed, the pairs \((2,4),(6,8),\ldots,(4k_i-2,4k_i)\) must each
+contain a choice to dominate the intervening odd position. If \(u\) is
+chosen this suffices. Otherwise domination of \(v\) requires a chosen
+position \(4k_i\) on some arm with \(k_i>0\). On that arm instead use
+the \(k_i\) disjoint pairs \((0,2),(4,6),\ldots,(4k_i-4,4k_i-2)\),
+leaving \(4k_i\) as the extra choice. Reverse the argument for \(v\)
+and the odd internal positions. These counts are disjoint. Hence
+\(2\gt\ge4K+4>m\), as required. The pattern \(1100\) of membership
+along each arm attains the bound.
+\end{proof}
+
+\noindent\textbf{Two small cases.}
+For lengths \(1,5,5\), the graph has 11 edges. Its ten vertices have
+degrees \(2\) eight times and \(3\) twice, so \(a=5\), while
+\(\gt=6\). For lengths \(3,3,3\), the nine edges allow \(a=4\).
+Choose both endpoints and the two internal vertices of any one arm
+to obtain a total dominating set of size four.
+
+\clearpage
+\section{Tree markings and cycles with several attachments}
+If a graph has no theta, any two distinct cycles have at most one common
+vertex. Otherwise the second cycle supplies a path outside the first,
+with distinct ends on the first and no internal vertex there. A chord
+also qualifies. Together with the two arcs this gives a theta. We are
+therefore left with a \emph{cactus}. We start with the tree case.
+
+\begin{lemma}\label{l:tree}
+For a tree \(T\) of order \(n\ge3\), \(2\gt(T)\le n+\ell\).
+Equality holds precisely for the trees admitting the marking of
+Section~1, and precisely when \(T\) is exceptional.
+\end{lemma}
+\begin{proof}
+We give a short proof of the open packing identity of Rall \cite{rall}.
+Root \(T\) arbitrarily. Process vertices in nonincreasing depth. When
+\(x\) is still undominated, put \(x\) in \(P\) and its parent in \(D\).
+At an undominated root put the root in \(P\) and any child in \(D\).
+Two vertices put into \(P\) cannot share a neighbour. For the earlier
+one, its parent immediately covers all vertices sharing that parent,
+and every other vertex sharing one of its children is deeper, hence
+processed already. Thus the open neighbourhoods of \(P\) are disjoint.
+Every total dominating set must hit each. Our construction gives one
+with \(|D|=|P|\), so \(\gt(T)=|P|\). Consequently
+\[
+ 2|P|-\ell\le\sum_{x\in P}d(x)\le n.
+\]
+Both comparisons are equalities exactly when \(P\) contains all leaves,
+has no vertex of degree at least three and its neighbourhoods partition
+the vertex set. Conversely, any such \(P\) is itself a total dominating
+set and the disjointness proves optimality. Since \(m=n-1\), apply
+\eqref{e:sign}. This gives a local form of the tree result of
+Desormeaux, Haynes and Henning \cite{dhh}.
+\end{proof}
+
+\subsection{Two consequences of a marking}
+Give marked vertices bit one. On a path from a leaf up to the first
+vertex of degree at least three, the bits run \(1100\,1100\ldots\).
+The first two bits are one, and the neighbours of each degree-two
+vertex have complementary bits. The distance from the leaf to that
+first branching vertex is therefore \(2\) or \(3\) modulo four.
+
+For a bipartition \(A,B\) of the tree write \(\ell_A\) for the number
+of leaves in \(A\). Counting the neighbours of marked vertices in \(A\)
+gives
+\begin{equation}\label{e:par}
+ |B|+\ell_A=2|P\cap A|.
+\end{equation}
+Indeed, the open neighbourhoods of \(P\cap A\) partition \(B\).
+In particular, the parity on the left is fixed.
+
+\subsection{Determining the marks}
+Root the tree at any vertex. The mark of the parent of \(x\) must be
+one minus the sum of the marks of the children of \(x\). In reverse
+depth order, each non-leaf already has its mark determined by a child,
+and the leaves were prescribed. Every disagreement or nonbinary value
+prevents a marking. Check also the degree conditions and that the root
+has one marked neighbour. In particular, a marking, when it exists,
+is unique.
+
+\clearpage
+\section{Reducing the cactus to a tree}
+On a cycle call a vertex of degree at least three an \emph{attachment}.
+Deleting a cycle edge incident to an attachment preserves connectivity,
+removes one edge and creates at most one leaf. It cannot decrease
+\(\gt\), so it cannot decrease \(\gap\).
+
+\begin{lemma}\label{l:one}
+Every cycle in an exceptional cactus other than a single cycle has
+exactly one attachment.
+\end{lemma}
+\begin{proof}
+Suppose a cycle \(C\) has at least two. Break the other cycles one at a
+time, each by deleting an edge at an attachment. Such a vertex exists
+since \(C\) remains and the graph is connected. Any other cycle meeting
+\(C\) shares only one vertex with it. That vertex has degree at least
+four before the deletion and at least three afterwards. Thus all
+attachments on \(C\) remain. The resulting unicyclic graph \(U\) is
+exceptional, and \(C\) has length \(2\) modulo four.
+
+Two attachments cannot be consecutive. Cutting the edge between them
+would produce a tree with no new leaves, hence with
+\(\gap\ge\gap(U)+1\ge2\), contrary to Lemma~\ref{l:tree}. Every cut of
+a cycle edge at an attachment therefore produces an exceptional tree
+with exactly one new leaf. Fix the bipartition \(A,B\) of \(U\), which
+is unchanged by these cuts. If attachments occurred on both sides, the
+new leaf could be put on either side. This contradicts
+\eqref{e:par}, since \(|B|\) is fixed and the two counts of leaves in
+\(A\) would differ by one.
+
+All gaps between consecutive attachments are now even. For a gap of
+\(d\) edges, cut its first edge. The new leaf is \(d-1\) edges from
+the next attachment, with only degree-two vertices between. By the
+marking rule, \(d-1\equiv2\) or \(3\pmod4\). Thus \(4\mid d\).
+Adding the gap lengths contradicts \(|C|\equiv2\pmod4\).
+\end{proof}
+
+\begin{lemma}[Leaf exchange]\label{l:exchange}
+Let \(R\) be connected of order at least two and \(y\in V(R)\).
+Let \(T\) add one leaf at \(y\), and \(H\) instead attach a cycle of
+length \(4k+2\) there. For \(k\ge1\),
+\[
+ \gt(H)=\gt(T)+2k,\qquad \gap(H)=\gap(T).
+\]
+\end{lemma}
+\begin{proof}
+Fix the chosen vertices \(D\) of \(R-\{y\}\). If some vertex
+of \(R-\{y\}\) has no neighbour in \(D\cup\{y\}\), neither construction can work.
+Otherwise let \(\delta=1\) if \(D\) contains no neighbour of \(y\)
+and zero otherwise. The extra cost for \(T\) is exactly \(1+\delta\),
+as the leaf forces \(y\).
+
+Number the cycle \(0,1,\ldots,4k+1\) with \(0=y\).
+Covering the odd positions requires at least \(k+1\) even choices,
+including any choice of \(y\), because each covers at most two of the
+\(2k+1\) odd positions. Covering the \(2k\) positive even positions
+requires at least \(k\) odd choices. If \(\delta=1\), these odd choices
+must also cover \(y\), so at least \(k+1\) are needed.
+
+The bounds are attained. Choose positions \(0,4,\ldots,4k\) and
+\(3,7,\ldots,4k-1\), adding position \(1\) if \(\delta=1\).
+This includes \(y\) and costs \(2k+1+\delta\) beyond \(D\).
+Minimizing over \(D\) gives the first identity. The edge count rises
+by \(4k+1\) and the leaf count falls by one, giving the second.
+\end{proof}
+
+\clearpage
+\subsection{Completing the classification}
+\begin{proof}[Conclusion of Theorem~\ref{t:all}]
+The cycle and theta cases were resolved above. In every remaining
+exceptional graph the cycles have length \(2\) modulo four and each
+has just one attachment. Replace each by a leaf at that attachment.
+This can be done in any order. A vertex shared by two cycles has
+degree at least four, so after one reduction it remains an attachment.
+A vertex with only one incident cycle still has an edge outside it,
+since the graph was not a single cycle. The resulting tree has at
+least three vertices and remains exceptional by Lemma~\ref{l:exchange}.
+It has an admissible marking by Lemma~\ref{l:tree}. The added leaves
+are leaves of this final tree. Reversing the exchanges gives family
+three. Conversely every such exchange preserves exceptionality.
+\end{proof}
+
+\subsection{Answers to three questions}
+\textbf{Cactus graphs.} For Problem 5.1 in \cite[p.~201]{bj}, the
+answer is families one and three. A theta has cycles sharing an edge.
+
+\textbf{Block graphs.} The answer to Problem 5.2 in \cite{bj} is no.
+In a block graph each block is complete. A clique of order at least
+four contains \(C_4\), and a triangle in a larger connected graph
+rules out exceptionality by Lemma~\ref{l:move}. Only \(K_3\) and
+the marked trees remain. If one includes graphs of order two,
+\(K_2\) is a further tree example for both questions.
+
+\textbf{Quasi-trees.} A quasi-tree has a vertex whose deletion leaves
+a tree \cite{hua}. Within Theorem~\ref{t:all}, retain families one
+and two and allow at most one replacement in family three. For a
+theta, delete one common endpoint. With one replacement, delete a
+cycle vertex other than its attachment. Two replaced leaves have
+distinct neighbours, since two marked leaves cannot share a neighbour.
+The resulting disjoint cycles cannot both be broken by deleting one
+vertex. For the non-tree question of \cite{hua}, omit the bare trees.
+
+\subsection{Recognizing the three families}
+If the input is not a cycle, start at vertices of degree different from
+two and follow unused edges through degree-two vertices. Record each
+chain once, including a return to the starting point. A theta consists
+of three chains with the same two distinct ends. The returning chains
+are exactly the cycles with one attachment. Test their lengths, collapse
+each to a leaf edge and check whether a tree remains. Use the test of
+Section~4 to recover its marks. This examines each vertex and edge a
+bounded number of times in adjacency lists, taking \(O(n+m)\) time.
+
+For an exceptional graph, membership pattern \(1100\) repeated along
+a cycle from an arbitrary starting point gives an optimal set. For
+each replacement, start at its attachment and retain all marks outside
+the replaced cycles. For the theta, use the arm pattern in Section~3. Thus the
+recognition procedure also yields an optimum in every positive case.
+
+\clearpage
+\section{Which subgraphs force the bound?}
+A connected graph \(H\) \emph{forces} the bound if every connected graph
+of order at least three containing \(H\) satisfies \(\gt\le a\).
+Containment need not be induced. We give both a test and, in the negative
+case, a construction of an exceptional host.
+
+\begin{theorem}\label{t:forcing}
+A connected graph fails to force the bound exactly when it has one of
+the following forms.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item A tree, a cycle of length not divisible by four, or a theta as
+in family two of Theorem~\ref{t:all}.
+\item A graph with at least one cycle, each of length \(2\) modulo four.
+Each cycle has one vertex of degree three and all its other vertices
+have degree two. The degree-three vertices so specified for different
+cycles are at graph distance at least three from one another.
+\item A cycle with two nonempty pendant paths at distinct vertices
+\(u,v\), with no other edges. Both \(u,v\) arcs of the cycle have lengths
+congruent to \(1\) modulo four.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+A nonforcing graph must be a subgraph of one of the three exceptional
+families. Trees and cycles are immediate. In a theta any cycle consists
+of two entire arms. If the third arm is incomplete, what remains of it
+is at most two paths, one from each end, by connectivity. A single
+nonempty path gives the second case. Two give the third.
+
+In a tree with replacements the only cycles are the new ones. Each
+attachment has one incident edge outside its cycle, since the original
+support of a marked leaf is marked and has degree two. Distinct such
+supports cannot be adjacent or have a common neighbour, since each
+vertex has just one marked neighbour. In a connected subgraph retaining
+a cycle and any additional edge, the attachment still has degree three,
+and distances cannot fall. This proves necessity.
+
+Conversely every tree with at least two vertices embeds in a marked
+tree. Leave its old vertices unmarked and attach a two-edge path at
+each, marking both new vertices. A single vertex embeds in \(P_6\).
+In the third case join the free ends by a path of one to four edges
+to bring the third arm length to \(1\) modulo four. This produces an
+exceptional theta.
+
+In the second case, replace each cycle by a leaf at its attachment.
+The result is a tree. Mark each attachment and its new leaf. Leave
+the rest unmarked. Each unmarked vertex has at most one marked
+neighbour by the distance condition. Where there is none, add a
+two-edge path with both new vertices marked. Where there is one and
+the unmarked vertex is a leaf, append a three-edge path with bits
+\(0,1,1\) in that order. All old unmarked vertices now have degree at
+least two, and every vertex sees exactly one mark. Reinstating the
+cycles gives an exceptional graph containing \(H\).
+\end{proof}
+
+The test also runs in \(O(n+m)\) time. The two-tail case consists of four
+chains, two arcs and two tails. The distance test excludes adjacent
+attachments and vertices adjacent to two attachments. For inputs of
+order at least three, the construction adds at most three new vertices
+per original vertex, so a host of order at most \(4|V(H)|\) suffices.
+
+\clearpage
+\section{Two hexagons and the role of distance}
+Let \(B_d\) be two hexagons joined at chosen vertices by a path of
+\(d\ge1\) edges with new internal vertices. Let \(B_0\) identify the
+two chosen vertices instead. Two applications of Lemma~\ref{l:exchange}
+reduce \(B_d\) to the path \(P_{d+3}\). A path of order at least
+three admits a marking exactly when its order is \(2\) modulo four.
+Indeed, the bits must start \(11\), obey the distance-two rule and
+end \(11\). Therefore
+\[
+ \gt(B_d)=a(B_d)+1\quad\Longleftrightarrow\quad d\equiv3\pmod4 .
+\]
+Theorem~\ref{t:forcing} also shows that \(B_d\) forces \(\gt\le a\)
+exactly for \(d\le2\). Thus \(B_4\) satisfies the bound but admits a
+connected supergraph that violates it. In this example it suffices
+to attach a path of length two to the middle vertex of the joining
+path. After both hexagons are reduced, the tree has a central vertex
+and arms of lengths \(3,3,2\). Mark the last two vertices of each arm.
+
+\input{shared}
+\noindent{\small\textbf{Figure 2.} In \(B_0\), the filled set
+\(\{0,1,2,3,7,8\}\) meets every open neighbourhood. The two cycles
+are \(0,1,2,3,4,5,0\) and \(0,6,7,8,9,10,0\).}
+
+\medskip
+In \(B_0\), ten degrees are two, one is four and \(m=12\), so \(a=6\).
+The figure gives \(\gt\le6\). In fact \(\gt=6\), since the reduced path
+\(P_3\) has total domination number two. This checks the two-cycle case
+of the vertex-identification example described in \cite[Section 4]{jak}
+and in the earlier author manuscript of \cite{bj}. The value seven
+asserted for that case is too large. This observation concerns only
+the example. The \emph{published} version of \cite[p.~201]{bj} uses the
+three-edge path \(B_3\) in Figure 1, which correctly gives \(\gt=8\)
+and \(a=7\). The same distance rules hold for any two cycles of lengths
+\(2\) modulo four, by the same reductions.
+
+\subsection{Two different decisions}
+Run these commands from the repository root. The first tests the input
+itself. The second tests whether all connected hosts obey the stronger
+bound.
+\begin{quote}\small\ttfamily
+python3 code/extremal.py examples/hexagons\_distance\_four.json\\
+python3 code/forcing.py examples/hexagons\_distance\_four.json
+\end{quote}
+For this input, \(\gt=a=8\). The second command returns an exceptional
+host on 17 vertices with \(\gt=10\) and \(a=9\). Both programs use adjacency
+lists, with no search for a minimum total dominating set.
+
+\clearpage
+\section{Independent computations}
+The executable tests compare the structural criteria with the definitions.
+The Python implementation uses integer-keyed sets and dictionaries with
+expected constant-time access. The exponential exact searches below are
+only for validation.
+
+The C++ test used nauty \cite{mp} representatives and branched on the
+neighbours of any uncovered vertex to decide whether a set of size at
+most \(a\) exists. It tested \(a+1\) as well when needed. Columns
+\(C,\Theta,T,T^+\) count exceptional cycles, thetas, bare trees and trees
+with at least one replacement. There were no disagreements.
+
+\newcommand{\hscope}{Orders}
+\newcommand{\hedge}{Edges}
+\newcommand{\hcount}{Graphs}
+\newcommand{\hall}{All}
+\input{classcounts}
+
+The Python host construction was checked on all \(273\,191\)
+representatives of orders 3 through 9. All 104 returned hosts contained
+the input and were exceptional by independent optimization. These finite
+tests support the implementation. The proofs do not use them.
+
+\medskip
+\noindent\textbf{Contributions and status.}
+OpenAI Codex, an AI system, developed the proofs, programs and text.
+Xiaohan Wang initiated the project, set the research brief and directed
+publication. This preprint has not undergone external peer review.
+Lean checks the results used from \cite{first}, the
+\href{\repository/blob/main/formal/Wow298/Movable.lean}{movable-defect argument and the odd-cycle case} of Section~2.
+The full classification and host construction have not been formalized.
+
+\input{classrefs}
+\end{document}

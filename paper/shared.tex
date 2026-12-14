@@ -1,0 +1,23 @@
+% All vertices, including the shared vertex 0, are labelled.
+\begin{center}
+\begin{tikzpicture}[x=10.6mm,y=10.6mm,
+  e/.style={draw=ink,line width=.8pt},
+  dot/.style={circle,draw=ink,fill=white,inner sep=0pt,minimum size=5.8mm,
+    font=\small, line width=.75pt},
+  chosen/.style={dot,draw=accent,fill=accent,text=white}]
+  \foreach \x in {-1.53,1.53}{
+    \begin{scope}[shift={(\x,0)}]
+      \draw[e] (0:1.53)--(60:1.53)--(120:1.53)--(180:1.53)--(240:1.53)--(300:1.53)--cycle;
+    \end{scope}
+  }
+  \node[chosen] at (0,0){0};
+  \begin{scope}[shift={(-1.53,0)}]
+    \foreach \a/\i in {60/1,120/2,180/3}{\node[chosen] at (\a:1.53){\i};}
+    \foreach \a/\i in {240/4,300/5}{\node[dot] at (\a:1.53){\i};}
+  \end{scope}
+  \begin{scope}[shift={(1.53,0)}]
+    \foreach \a/\i in {60/7,0/8}{\node[chosen] at (\a:1.53){\i};}
+    \foreach \a/\i in {120/6,300/9,240/10}{\node[dot] at (\a:1.53){\i};}
+  \end{scope}
+\end{tikzpicture}
+\end{center}

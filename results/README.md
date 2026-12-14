@@ -30,3 +30,21 @@ The other counts in the table are graph counts. In the implementation the correc
 [exercise.py](../checks/exercise.py) ran both colouring and covering procedures on 12,111 graph representatives of orders 3 through 8. It separately called the specified-demand algorithm on all 2,963,088 masks, recomputing the correction from two-edge paths and checking the returned set. In [exercise.json](exercise.json) `nonempty` counts masks where the indicated set is nonempty. `steps` counts reduction steps, not graphs. These trace counts can depend on the labelling chosen by the graph generator.
 
 The fast [unit tests](../checks/test_proof.py) need no graph generator. They cover all labelled connected graphs on 3 through 5 vertices, all families of distinct nonempty rows on four elements, repeated rows, disconnected inputs with partial requirements, cycles, examples of equality, and rejected inputs.
+
+## Classification and construction of hosts
+
+Run `bash checks/reproduce_classification.sh` with the same tools. It compares two further result files byte for byte. The [fast companion tests](../checks/test_classification.py) can be run with Python alone.
+
+[The structural check](../checks/classification.cpp) reads the graph directly, computes $a$ from a histogram of degrees, and tests for a total dominating set of size at most $a$ by branching on every neighbour of a currently uncovered vertex. A failed test triggers the same search at $a+1$. Independently, it tests the three families in Theorem 1 of [the companion](../paper/equality.pdf). The C++ implementation collapses components of degree-two vertices and forms an open packing greedily. The [Python recognizer](../code/extremal.py) follows maximal paths and propagates forced marks from the leaves.
+
+| Orders | Included graphs | Count | Exceptional cycles | Exceptional thetas | Marked trees | Trees with replacements |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 3–10 | All connected | 11,989,762 | 6 | 1 | 3 | 1 |
+| 11–15 | Connected, at most $n+1$ edges | 1,574,891 | 4 | 2 | 8 | 5 |
+| Total | | 13,564,653 | 10 | 3 | 11 | 6 |
+
+In [classification.csv](classification.csv), `within_budget` counts $\gamma_t\le a$. The four other classes count $\gamma_t=a+1$. There were 30 exceptional graphs and no disagreements. Orders 3–10 cover the same representatives as the main study, so the graph totals must not be added. The larger orders in this table cover only the stated edge range.
+
+[The host check](../checks/hosts.py) ran [forcing.py](../code/forcing.py) on all 273,191 connected representatives on 3–9 vertices. It directly optimized total domination on each input and on each of the 104 returned hosts. It checked edge containment, the equality and the proposed optimum. It also checked that all 244 connected nonempty edge subsets of the exceptional representatives, keeping just their incident vertices, were correctly recognized as nonforcing. These are subsets before identifying isomorphic graphs. See [hosts.json](hosts.json).
+
+The finite checks can detect implementation mistakes. In particular, a successful search for a counterexample host proves the negative decision for that input. The universal positive decisions use the classification proof. The checks alone cannot prove them.

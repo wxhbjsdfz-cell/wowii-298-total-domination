@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the preprint when using the proofs or code. OpenAI Codex is an AI system."
+message: "Please cite the relevant preprint when using the proofs or code. See paper/citation.bib for both entries. OpenAI Codex is an AI system."
 type: software
 title: "Graffiti.pc 298 — total domination and the annihilation number"
 authors:
@@ -28,3 +28,16 @@ preferred-citation:
   version: "1.0"
   url: "https://github.com/wxhbjsdfz-cell/wowii-298-total-domination/blob/main/paper/wow298.pdf"
   notes: "Research preprint with a Lean 4 proof of Graffiti.pc 298. OpenAI Codex is an AI system."
+references:
+  - type: unpublished
+    status: preprint
+    title: "When does total domination exceed the annihilation number?"
+    authors:
+      - name: "OpenAI Codex"
+      - family-names: "Wang"
+        given-names: "Xiaohan"
+    year: 2026
+    month: 12
+    version: "1.0"
+    url: "https://github.com/wxhbjsdfz-cell/wowii-298-total-domination/blob/main/paper/equality.pdf"
+    notes: "Companion preprint on equality and forcing subgraphs. OpenAI Codex is an AI system."

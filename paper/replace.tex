@@ -1,0 +1,26 @@
+% The marked path and two replacements, all vertex positions specified.
+\begin{center}
+\begin{tikzpicture}[x=8.55mm,y=8.55mm,
+  edge/.style={draw=ink,line width=.8pt},
+  dot/.style={circle,draw=ink,fill=white,inner sep=0pt,minimum size=4.7pt,line width=.8pt},
+  marked/.style={dot,draw=accent,fill=accent,minimum size=6.8pt},
+  lab/.style={text=quiet,font=\small}]
+  \draw[edge] (0,0)--(5,0);
+  \foreach \x in {0,1,4,5}{\node[marked] at (\x,0) {};}
+  \foreach \x in {2,3}{\node[dot] at (\x,0) {};}
+  \node[lab] at (2.5,-1.33) {\pathcaption};
+  \draw[->,line width=.85pt,accent](5.8,0)--(7.45,0);
+  \draw[edge] (10,0)--(13,0);
+  \foreach \x in {11,12}{\node[dot] at (\x,0) {};}
+  \foreach \x in {9,14}{
+    \begin{scope}[shift={(\x,0)}]
+      \draw[edge] (0:1)--(60:1)--(120:1)--(180:1)--(240:1)--(300:1)--cycle;
+    \end{scope}
+    \foreach \a in {0,60,120,180,240,300}{\path(\x,0) ++(\a:1) node[dot]{};}
+  }
+  % Select positions 0,1,4,5 around each new ring, starting at the attachment.
+  \foreach \a in {0,60,240,300}{\path(9,0) ++(\a:1) node[marked]{};}
+  \foreach \a in {180,120,300,240}{\path(14,0) ++(\a:1) node[marked]{};}
+  \node[lab] at (11.5,-1.33) {\cyclecaption};
+\end{tikzpicture}
+\end{center}

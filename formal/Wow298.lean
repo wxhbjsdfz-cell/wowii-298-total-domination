@@ -1,4 +1,4 @@
-import Wow298.Sharpness
+import Wow298.Movable
 
 /-!
 # Audit the dependency closure of the advertised results
@@ -14,6 +14,10 @@ run_cmd do
     ``WrittenOnTheWallII.GraphConjecture298.conjecture298,
     ``WrittenOnTheWallII.GraphConjecture298.sorted_prefix_version,
     ``Wow298.cycle_length_iff,
+    ``Wow298.movable_defect,
+    ``Wow298.proper_odd_cycle,
+    ``Wow298.odd_cycle_exception_iff,
+    ``Wow298.bound_of_triangle,
     ``Wow298.bound_of_cycle_copy,
     ``Wow298.cycle_sharp,
     ``Wow298.regular_obstruction,

@@ -32,7 +32,27 @@ $$
 \gamma_t\le a\quad\Longleftrightarrow\quad 2\gamma_t\le m+\ell.
 $$
 
-## 运行代码
+## 哪些图确实需要多加一？
+
+[中文补充论文](paper/equality-zh.pdf)和[英文版](paper/equality.pdf)给出了完整分类。对至少三阶的连通图，恰好以下三类满足 $\gamma_t=a+1$。
+
+1. 长度不是四的倍数的圈。
+2. 两个端点之间由三条内部顶点互不相交的路径组成的 $\Theta$ 图，三条路径的边数模四都余一。
+3. 可以这样标记的树，或经下述置换得到的图。树的所有叶子都标记，度数至少为三的点都不标记，每个顶点恰有一个标记邻点。任选部分叶子，删去每个所选叶子，在它原来的邻点处接上一个长度为 $4k+2$ 的圈，其中 $k\ge 1$。
+
+由此还能判断一个连通子图是否能保证所有含它的至少三阶连通图都满足 $\gamma_t\le a$。例如，用四条边的路径连接两个六圈。
+
+```sh
+python3 code/extremal.py examples/hexagons_distance_four.json
+python3 code/forcing.py examples/hexagons_distance_four.json
+python3 checks/test_classification.py
+```
+
+[输入图](examples/hexagons_distance_four.json)本身满足 $\gamma_t=a=8$，第一条命令返回 `exceptional: false`。第二条命令返回 `forces: false`，并构造一个含原图的 17 阶连通图，满足 $\gamma_t=10$、$a=9$。两个判定都能在邻接表和常数时间查找的条件下在线性时间内完成。
+
+**证明范围**　主论文的数学结论，以及补充论文第 2 节的[缺色点引理和奇圈结论](formal/Wow298/Movable.lean)已有 Lean 证明。完整的三类图分类和反例构造给出了书面证明与计算检验，尚未全部形式化。
+
+## 运行主论文代码
 
 在仓库根目录用 Python 3.10 或更新版本运行以下命令，无需安装第三方 Python 库。
 
@@ -51,8 +71,8 @@ python3 checks/test_proof.py
 
 ## 验证范围
 
-- 用 `bash formal/check.sh` 编译 Lean 4.33.1 项目、检查 25 条结论的公理依赖并重放证明。加 `--online` 可与指定版本的上游文件逐字节对照。参见[证明文件对应表](formal/README.md)。
-- 用 `bash checks/reproduce.sh` 复算[两份实验数据](results/README.md)，需要 nauty 的 `geng` 和支持 C++17 的编译器。三至十阶的 11,989,762 个连通图同构类共对应 12,134,404,752 个顶点子集。两种独立的精确算法在这些输入上全部一致。一般性证明不依赖有限枚举。
-- 进入 `paper/` 目录，用 Tectonic 或 XeLaTeX 编译两份 .tex 主文件。两版均使用 STIX Two Text 和 STIX Two Math，中文使用 xeCJK 和 Fandol 宋体。[排版说明](paper/README.md)列出编译命令。
+- 用 `bash formal/check.sh` 编译 Lean 4.33.1 项目、检查 29 条结论的公理依赖并重放证明。加 `--online` 可与指定版本的上游文件逐字节对照。参见[证明文件对应表](formal/README.md)。
+- 用 `bash checks/reproduce.sh` 复算[两份实验数据](results/README.md)，需要 nauty 的 `geng` 和支持 C++17 的编译器。三至十阶的 11,989,762 个连通图同构类共对应 12,134,404,752 个顶点子集。两种独立的精确算法在这些输入上全部一致。补充研究用 `bash checks/reproduce_classification.sh` 复算，覆盖 13,564,653 个同构类，其中十一至十五阶仅统计边数至多为 $n+1$ 的图。两组样本有重合。一般性证明不依赖有限枚举。
+- 进入 `paper/` 目录，用 Tectonic 或 XeLaTeX 编译四份 .tex 主文件。两篇论文均使用 STIX Two Text 和 STIX Two Math，中文使用 xeCJK 和 Fandol 宋体。[排版说明](paper/README.md)列出编译命令。
 
-**贡献与状态。** 人工智能系统 OpenAI Codex 完成了证明推导、程序编写和论文起草。Xiaohan Wang 发起项目、确定研究方向并指导发布。本预印本尚未经过外部同行评审。形式化验证针对数学命题本身，不能决定研究优先权或原题库的收录状态。
+**贡献与状态。** 人工智能系统 OpenAI Codex 完成了证明推导、程序编写和论文起草。Xiaohan Wang 发起项目、确定研究方向并指导发布。两篇预印本均未经过外部同行评审。形式化验证针对数学命题本身，不能决定研究优先权或原题库的收录状态。

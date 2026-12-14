@@ -1,24 +1,29 @@
 Verified three definition modules, license and 343 declaration bytes.
 google-deepmind/formal-conjectures at eb1bda3cbf965245e2d4eac3dfd770616559b9f3
-✔ [1601/1626] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination (3.9s)
-✔ [1611/1626] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees (4.2s)
-✔ [1612/1626] Built Wow298.Matching (4.9s)
-✔ [1613/1626] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber (1.4s)
-✔ [1614/1626] Built Wow298.Triples (1.7s)
-✔ [1615/1626] Built Wow298.Mixed (1.9s)
-✔ [1616/1626] Built Wow298.Demands (2.7s)
-✔ [1617/1626] Built Wow298.Basic (7.0s)
-✔ [1618/1626] Built Wow298.Prefix (2.9s)
-✔ [1619/1626] Built Wow298.Extension (2.0s)
-✔ [1620/1626] Built Wow298.Budget (3.2s)
-✔ [1621/1626] Built Wow298.Repair (2.4s)
-✔ [1622/1626] Built Wow298.Cycles (2.5s)
-✔ [1623/1626] Built Wow298.Main (2.2s)
-✔ [1624/1626] Built Wow298.Sharpness (2.4s)
-ℹ [1625/1626] Built Wow298 (2.2s)
+✔ [1601/1627] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination (3.0s)
+✔ [1611/1627] Built Wow298.Matching (3.7s)
+✔ [1612/1627] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees (4.2s)
+✔ [1613/1627] Built Wow298.Triples (3.1s)
+✔ [1614/1627] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber (2.8s)
+✔ [1615/1627] Built Wow298.Mixed (3.2s)
+✔ [1616/1627] Built Wow298.Demands (5.1s)
+✔ [1617/1627] Built Wow298.Basic (11s)
+✔ [1618/1627] Built Wow298.Prefix (4.8s)
+✔ [1619/1627] Built Wow298.Extension (4.9s)
+✔ [1620/1627] Built Wow298.Budget (5.4s)
+✔ [1621/1627] Built Wow298.Repair (3.5s)
+✔ [1622/1627] Built Wow298.Cycles (3.7s)
+✔ [1623/1627] Built Wow298.Main (3.4s)
+✔ [1624/1627] Built Wow298.Sharpness (3.5s)
+✔ [1625/1627] Built Wow298.Movable (7.5s)
+ℹ [1626/1627] Built Wow298 (3.2s)
 info: Wow298.lean:11:0: WrittenOnTheWallII.GraphConjecture298.conjecture298 uses [propext, Classical.choice, Quot.sound]
 info: Wow298.lean:11:0: WrittenOnTheWallII.GraphConjecture298.sorted_prefix_version uses [propext, Classical.choice, Quot.sound]
 info: Wow298.lean:11:0: Wow298.cycle_length_iff uses [propext, Classical.choice, Quot.sound]
+info: Wow298.lean:11:0: Wow298.movable_defect uses [propext, Classical.choice, Quot.sound]
+info: Wow298.lean:11:0: Wow298.proper_odd_cycle uses [propext, Classical.choice, Quot.sound]
+info: Wow298.lean:11:0: Wow298.odd_cycle_exception_iff uses [propext, Classical.choice, Quot.sound]
+info: Wow298.lean:11:0: Wow298.bound_of_triangle uses [propext, Classical.choice, Quot.sound]
 info: Wow298.lean:11:0: Wow298.bound_of_cycle_copy uses [propext, Classical.choice, Quot.sound]
 info: Wow298.lean:11:0: Wow298.cycle_sharp uses [propext, Classical.choice, Quot.sound]
 info: Wow298.lean:11:0: Wow298.regular_obstruction uses [propext, Classical.choice, Quot.sound]
@@ -41,8 +46,9 @@ info: Wow298.lean:11:0: Wow298.annihilation_upper uses [propext, Classical.choic
 info: Wow298.lean:11:0: Wow298.edge_leaf_iff uses [propext, Classical.choice, Quot.sound]
 info: Wow298.lean:11:0: Wow298.universal uses [propext, Classical.choice, Quot.sound]
 info: Wow298.lean:11:0: Wow298.budget_test uses [propext, Classical.choice, Quot.sound]
-Build completed successfully (1626 jobs).
+Build completed successfully (1627 jobs).
 replaying Wow298.Cycles
+replaying Wow298.Movable
 replaying Wow298.Repair
 replaying Wow298.Matching
 replaying Wow298.Basic

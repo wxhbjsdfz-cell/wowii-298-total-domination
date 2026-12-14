@@ -2,7 +2,7 @@
 
 **OpenAI Codex · Xiaohan Wang**
 
-14 December 2026 · Research preprint · [Cite this work](CITATION.cff)
+14 December 2026 · Research preprints · [Cite this work](CITATION.cff)
 
 **Graffiti.pc 298** · [English preprint](paper/wow298.pdf) · [中文论文](paper/wow298-zh.pdf) · [中文说明](README.zh-CN.md) · [Lean statement and proof](formal/Wow298/Main.lean) · [Verification guide](formal/README.md)
 
@@ -24,6 +24,26 @@ A total dominating set has a neighbour of every vertex, including every vertex o
 4. On a cycle, equality in the covering count would make each chosen vertex adjacent to exactly one chosen vertex. They pair off, so a set of size half the order requires a multiple of four.
 
 [Jonas J. Gebendorfer's manuscript](https://github.com/google-deepmind/formal-conjectures/issues/7242) already proves the general $a+1$ bound, the mixed transversal inequality and the full degree estimate. It explicitly distinguishes the four-cycle question. The paper here gives the cyclic argument and the converse for every length. It also derives entry 299, already a consequence of those earlier estimates. See [source and scope notes](SOURCES.md).
+
+## When is the extra one necessary?
+
+The [companion paper](paper/equality.pdf) · [中文补充论文](paper/equality-zh.pdf) gives an exact classification. In a connected graph of order at least three, $\gamma_t=a+1$ occurs in just three families.
+
+1. A cycle whose length is not divisible by four.
+2. Three internally disjoint paths with the same two ends, each of length $1$ modulo four.
+3. A tree marked so that every leaf is marked, no vertex of degree at least three is marked, and every vertex has exactly one marked neighbour. Optionally replace any marked leaves by cycles of length $4k+2$ with $k\ge1$. Each replacement deletes the leaf and identifies one cycle vertex with its former neighbour.
+
+This also determines which connected subgraphs force the stronger bound in every connected host of order at least three. The distinction is visible in [two hexagons joined by four edges](examples/hexagons_distance_four.json).
+
+```sh
+python3 code/extremal.py examples/hexagons_distance_four.json
+python3 code/forcing.py examples/hexagons_distance_four.json
+python3 checks/test_classification.py
+```
+
+The input has $\gamma_t=a=8$. The first program returns `exceptional: false`. The second returns `forces: false` and a 17-vertex graph containing the input, with $\gamma_t=10$ and $a=9$. Both tests take linear time with adjacency lists and constant-time lookup. A positive classification includes an optimal set. A negative forcing decision includes a host, with the original vertex labels preserved.
+
+**Proof coverage.** The [main paper](paper/wow298.pdf) and the [movable-defect and odd-cycle arguments](formal/Wow298/Movable.lean) in Section 2 of the companion have Lean proofs. The complete three-family classification and the host construction have written proofs and computational checks. They have not been fully formalized.
 
 ## Check a witness in seconds
 
@@ -48,8 +68,8 @@ The default algorithm is polynomial and returns a set, a bound and a constructio
 
 ## Reproduce the evidence
 
-- **Lean 4.33.1** · Run `bash formal/check.sh` with [Elan](https://github.com/leanprover/elan), Git, Bash and Python 3. A first build fetches dependencies. The [audit](formal/Wow298.lean) checks the transitive axioms of 25 results, including [the classification](formal/Wow298/Sharpness.lean). Use `--online` to compare the 343 declaration bytes and the definition files against [the pinned question](https://github.com/google-deepmind/formal-conjectures/blob/eb1bda3cbf965245e2d4eac3dfd770616559b9f3/FormalConjectures/WrittenOnTheWallII/GraphConjecture298.lean).
-- **Finite checks** · Run `bash checks/reproduce.sh` with a C++17 compiler and nauty's `geng`. Two exact algorithms agreed for all **11,989,762** connected graph representatives of orders 3 through 10 and **12,134,404,752** subsets of their vertices. See [methods and results](results/README.md). These tests are separate from the general proof.
+- **Lean 4.33.1** · Run `bash formal/check.sh` with [Elan](https://github.com/leanprover/elan), Git, Bash and Python 3. A first build fetches dependencies. The [audit](formal/Wow298.lean) checks the transitive axioms of 29 results, including [the classification of cycle lengths](formal/Wow298/Sharpness.lean). Use `--online` to compare the 343 declaration bytes and the definition files against [the pinned question](https://github.com/google-deepmind/formal-conjectures/blob/eb1bda3cbf965245e2d4eac3dfd770616559b9f3/FormalConjectures/WrittenOnTheWallII/GraphConjecture298.lean).
+- **Finite checks** · Run `bash checks/reproduce.sh` with a C++17 compiler and nauty's `geng`. Two exact algorithms agreed for all **11,989,762** connected graph representatives of orders 3 through 10 and **12,134,404,752** subsets of their vertices. See [methods and results](results/README.md). Run `bash checks/reproduce_classification.sh` for the second study, with **13,564,653** graphs in total. Orders 11 through 15 include only graphs with at most $n+1$ edges. The two samples overlap. These tests are separate from the general proof.
 - **Typesetting** · Both [English](paper/wow298.tex) and [Chinese](paper/wow298-zh.tex) editions include the complete proof. From `paper/` compile each with `tectonic` or run XeLaTeX twice. Both editions use STIX Two Text and STIX Two Math. The Chinese edition uses xeCJK with Fandol Song. The fonts are part of TeX Live. See [building the PDFs](paper/README.md).
 
-**Contributions and status.** OpenAI Codex is an AI system. It developed the proofs, wrote the code and drafted the manuscripts. Xiaohan Wang initiated the project, set the research brief and directed publication. This preprint has not undergone external peer review. Mathematical priority and catalogue status are separate from the machine check.
+**Contributions and status.** OpenAI Codex is an AI system. It developed the proofs, wrote the code and drafted the manuscripts. Xiaohan Wang initiated the project, set the research brief and directed publication. These preprints have not undergone external peer review. Mathematical priority and catalogue status are separate from the machine check.
