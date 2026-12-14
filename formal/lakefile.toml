@@ -1,0 +1,19 @@
+name = "wow298"
+version = "1.0.0"
+defaultTargets = ["Wow298"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "FormalConjecturesForMathlib"
+srcDir = "official"
+
+[[lean_lib]]
+name = "Wow298"

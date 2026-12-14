@@ -1,0 +1,433 @@
+\documentclass[11pt,a4paper]{article}
+\input{style}
+\newcommand{\stageone}{Seed}
+\newcommand{\stagetwo}{Repaired}
+\begin{document}
+\paperheading{GRAFFITI.PC \enspace / \enspace CONJECTURE 298}%
+  {Cycle lengths that force the total\\domination bound \(\boldsymbol{\gt(G)\le a(G)}\)}%
+  {OpenAI Codex \quad\textperiodcentered\quad \paperdate \quad\textperiodcentered\quad
+   \href{\repository}{Proof, code and data}}
+
+\noindent\textbf{Abstract.}
+We prove that the presence of a cycle of length \(r\) forces the total domination
+number of a connected graph to be at most its annihilation number exactly
+when \(4\mid r\). The case \(r=4\), together with the general bound
+\(\gt\le a+1\), settles the inequality in Graffiti.pc Conjecture~298.
+The key is to extend a two-colouring from a cycle, paying for each defective
+neighbourhood with an edge or a leaf. We also prove a degree bound for
+covering any specified set of open neighbourhoods. The proof gives
+polynomial-time constructions. A Lean formalization checks the results
+for arbitrary finite order.
+
+\section{The question}
+All graphs are finite, simple and undirected. Unless stated otherwise, \(G\)
+is connected with \(n\ge3\) vertices and \(m\) edges. Write \(N(x)\) for
+the open neighbourhood of \(x\), \(d(x)=|N(x)|\), and
+\(N(D)=\bigcup_{x\in D}N(x)\). A \emph{total dominating set} \(D\)
+satisfies \(N(D)=V(G)\). Even a vertex of \(D\) needs a neighbour in \(D\).
+The minimum size of such a set is \(\gt(G)\). For the sorted degrees
+\(d_1\le\cdots\le d_n\), the \emph{annihilation number} is
+\[
+ a(G)=\max\left\{0\le k\le n:\ \sum_{i=1}^{k}d_i\le m\right\}.
+\]
+Set \(\ell=|\{x:d(x)=1\}|\) and \(s=|\{x:d(x)=2\}|\).
+A cycle may have chords.
+
+\begin{theorem}\label{t:cycle}
+The lengths \(r\ge3\) for which \emph{every} connected graph
+containing \(C_r\) satisfies \(\gt(G)\le a(G)\) are exactly the multiples of four.
+If \(4\nmid r\), the cycle \(C_r\) itself satisfies
+\(\gt(C_r)=a(C_r)+1\).
+\end{theorem}
+
+\begin{corollary}[Graffiti.pc 298]\label{t:298}
+For \(n\ge3\),
+\[
+ \gt(G)\le a(G)+\one[\,G\text{ contains no }C_4\,].
+\]
+\end{corollary}
+
+The indicator is as defined in the 2007 entry of the register \cite{wow} and agrees with
+the formal statement \cite{formal}. The related inequality \(\gt\le a+1\)
+was studied for trees \cite{dhh}, cactus and block graphs \cite{bj}, and
+minimum degree two \cite{jak}. Gebendorfer's manuscript \cite{geb}
+proves the general \(a+1\) bound and the high-degree case of \(\gt\le a\).
+For entry 298 one must also drop the extra unit when a four-cycle
+is present. We do so by starting the colouring on that cycle.
+
+\clearpage
+\section{Extending a two-colouring}\label{s:seed}
+We use two colours without requiring properness. A vertex \emph{sees both}
+if it has neighbours of both colours. For a nonempty set \(S\) of coloured
+vertices, let \(e(S)\) count the edges with both ends in \(S\).
+
+\begin{lemma}[Seed extension]\label{l:seed}
+Let \(B\subseteq S\). Among the vertices of \(S\setminus B\) with
+\(d(x)\ne1\), suppose all see both colours inside \(S\), with at most one
+exception. If present, that exception must have exactly one neighbour in
+\(S\). Then
+\begin{equation}\label{eq:seed}
+ 2\gt(G)+e(S)\le m+\ell+|S|+|B|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Call the current exception \emph{pending}. Enlarge the coloured set one
+vertex at a time. If \(x\) is pending, it has an uncoloured neighbour \(v\)
+because its final degree is at least two. Give \(v\) the colour opposite
+to that of the unique old neighbour of \(x\). Otherwise choose any
+uncoloured \(v\) adjacent to the coloured set and use either colour.
+Connectivity supplies such a vertex until all vertices are coloured.
+
+Let \(t\ge1\) count the old neighbours of \(v\). If \(t\ge2\), add \(v\)
+to \(B\). If \(t=1\), only \(v\) can now be pending. Indeed, the old
+pending vertex, if any, has just been satisfied, and an old vertex that
+saw both colours keeps them. The condition therefore persists.
+
+Write \(B_f\) for the final exception set. No vertex can still be pending.
+The increase in \(|B|\) at any step is at most \(t-1\). Each edge outside
+the original seed is counted at its later endpoint. Hence
+\[
+ |B_f|\le |B|+\sum(t-1)=|B|+m-e(S)-(n-|S|).
+\]
+Only leaves and vertices of \(B_f\) can miss a colour. Every vertex has
+a neighbour, so it misses at most one colour. For each such vertex copy
+one neighbour into the missing colour class, retaining its old membership.
+Both enlarged classes totally dominate \(G\). Their sizes sum to at most
+\(n+\ell+|B_f|\), proving \eqref{eq:seed}.
+\end{proof}
+
+\begin{corollary}\label{c:cost}
+Always \(2\gt\le m+\ell+2\). With a cycle of length \(r\),
+\[
+ 2\gt\le m+\ell+\rho(r), \qquad
+ \bigl(\rho(0),\rho(1),\rho(2),\rho(3)\bigr)=(0,1,2,1)
+\]
+where \(\rho\) is periodic modulo four.
+\end{corollary}
+\begin{proof}
+Start with one edge and put one endpoint in \(B\). This costs
+\(2+1-1=2\). For the cyclic seed, colour positions \(0,\ldots,r-1\)
+by the repeating pattern \(0011\). Only the first and last positions
+can miss a colour. In residue classes \(0,1,2,3\) the possible failures
+are respectively neither, first, both and last. Put these in \(B\).
+Since \(e(S)\ge r\), the result follows. Chords only help.
+\end{proof}
+
+\clearpage
+\section{From degrees to the annihilation number}\label{s:budget}
+Set \(W=3n+2\ell+s\). We use Gebendorfer's estimate
+\begin{equation}\label{eq:profile}
+ 6\gt(G)\le W,
+\end{equation}
+proved again in Section~\ref{s:demands} as the full-demand case of a
+more general statement. The budget argument below compares the two
+parts of the sorted sequence directly.
+
+\begin{lemma}\label{l:degree}
+If \(6k\le W\) and \(k>a(G)\), then
+\(m+\ell<2k\) and \(m<\ell+2s\).
+\end{lemma}
+\begin{proof}
+We have \(1\le k\le n\). The \(k\) cheapest degrees sum to more than
+\(m\), and their maximum is \(c=d_k\). If \(c\ge3\), these degrees
+include all ones and twos. Then
+\[
+ \sum_{i\le k}d_i
+ \le ck-(c-1)\ell-(c-2)s
+ \le c\left(k-\frac{2\ell+s}{3}\right)
+ \le c(n-k)
+ \le \sum_{i>k}d_i.
+\]
+The middle comparison uses \(6k\le W\). This contradicts the degree
+sum \(2m\). Distinct leaves have distinct incident edges since \(G\)
+is connected and \(n\ge3\), so \(\ell\le m\) and \(c=1\) is impossible.
+Thus \(c=2\) and \(m<2k-\ell\le \ell+2s\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:cycle} and Corollary~\ref{t:298}]
+If \(\gt>a\), take \(k=a+1\le\gt\).
+By \eqref{eq:profile} and Lemma~\ref{l:degree},
+\(m+\ell\le2a+1\). Corollary~\ref{c:cost} gives
+\(2\gt\le2a+3\), hence \(\gt\le a+1\).
+In fact
+\begin{equation}\label{eq:test}
+ \gt\le a\quad\Longleftrightarrow\quad 2\gt\le m+\ell.
+\end{equation}
+Indeed, \(2a\le m+\ell\) since each degree costs at least two except
+for the leaves. In the other direction we just saw that
+\(\gt>a\) implies \(2\gt\ge2a+2>m+\ell\).
+Thus any cycle with \(4\mid r\) gives \(\gt\le a\), proving entry 298.
+
+Conversely, \(a(C_r)=\floor{r/2}\), and each vertex covers two others.
+A total dominating set \(D\) of size at most \(a(C_r)\) would force
+\(2|D|=r\), with every vertex having exactly one neighbour in \(D\).
+In particular \(C_r[D]\) would be a disjoint union of edges, so
+\(|D|\) would be even. Thus \(4\mid r\). The general upper bound gives
+equality with \(a+1\) for every other length.
+\end{proof}
+
+\noindent\textbf{Two consequences.}
+An odd cycle also suffices for \(\gt\le a\) when \(m+\ell\) is even,
+since then \(2\gt\le m+\ell+1\) rounds down to \(m+\ell\).
+If \(\gt>a\), Lemma~\ref{l:degree} forces \(m<\ell+2s\), hence \(s\ge1\).
+This recovers entry 299, \(\gt\le a+s\), already implied by \cite{geb}.
+
+\input{example}
+\noindent{\small\textbf{Figure 1.} Hollow and solid vertices are the two colours.
+Vertex 4 sees 0 and 5 in opposite colours. The leaf 5 misses the solid
+class, so 4 joins it as well (double ring). The hollow class
+\(\{0,1,4\}\) has size \(3=a(G)\).}
+
+\clearpage
+\section{A transversal estimate}\label{s:trans}
+To prove \eqref{eq:profile} we need a hitting set for an indexed family
+of nonempty subsets \(E_i\) of a finite set \(Q\). Call the subsets \emph{rows}.
+A transversal meets every row. Equal rows with different indices always
+count separately. The next two lemmas make the argument self-contained.
+
+\begin{lemma}[Triple rows, {\cite{tuza,cm}}]\label{l:three}
+For \(h\) rows of size three, a transversal \(X\) exists with
+\(4|X|\le |Q|+h\).
+\end{lemma}
+\begin{proof}
+If an element belongs to at least three rows, select it and remove it
+and its incident rows. The right side falls by at least four, enough for
+this selection. Repeat until each element lies in at most two rows.
+Use \(Q,h\) for the residual instance.
+
+Make a multigraph with the \(h\) rows as vertices. Each element common
+to two rows gives one edge between them. There are no loops and the
+maximum degree is at most three. The number \(b\) of edges satisfies
+\(3h\le|Q|+b\) by counting incidences.
+
+We show that a matching of at least \(b/4\) edges can be found. While
+there are parallel edges, take one and delete both endpoints. At most
+\(3+3-2=4\) edges disappear. In the remaining simple graph put
+\(\epsilon=1\) if a vertex has degree one or two, and \(0\) otherwise.
+At each step take an edge \(uv\) minimizing \(d(u)+d(v)\) and delete
+its endpoints. We claim that \(b+\epsilon\) falls by at most four,
+where \(b\) now counts current edges.
+
+If \(d(u)+d(v)\le4\), at most three edges disappear. Otherwise assume
+\(d(u)\le d(v)\), so \(d(u)\ge2\) and \(d(v)=3\). Another neighbour
+\(w\) of \(u\) has degree three by minimality. It loses one or two edges,
+so the new \(\epsilon\) is one. A sum of five deletes four edges.
+A sum of six deletes five, but in that case the old \(\epsilon\) was
+zero. This proves the claim and the matching bound by summation.
+
+Select the common element for each matched pair and one element per
+unmatched row. At most \(h-b/4\le (h+|Q|)/4\) elements are used.
+\end{proof}
+
+\begin{lemma}[Mixed rows, Gebendorfer {\cite[Lemma 2]{geb}}]\label{l:mixed}
+Put \(w(1)=4,\ w(2)=2,\ w(j)=1\) for \(j\ge3\).
+A transversal \(X\) exists with \(6|X|\le\Phi=2|Q|+\sum_i w(|E_i|)\).
+\end{lemma}
+\begin{proof}
+Trim long rows to triples. The load of an element is the total weight of
+its incident rows. At load at least four, select the element and delete
+it and all rows hit, decreasing \(\Phi\) by at least six. Otherwise no
+singleton remains, and an element of a pair belongs to no other pair.
+In a pair \(\{u,v\}\) choose \(u\) of larger or equal
+load. Delete both elements and all rows hit by \(u\), shrinking surviving
+rows at \(v\). Each shrink turns a triple into a pair. Total weight gained
+is at most the load of \(v\) minus two, so the net decrease is at least
+\(4+\operatorname{load}(u)-(\operatorname{load}(v)-2)\ge6\).
+Repeat. With triples alone and all loads at most three, \(h\le |Q|\).
+Lemma~\ref{l:three} gives \(6|X|\le3(|Q|+h)/2\le 2|Q|+h\) there.
+Restoring the selections proves the bound.
+\end{proof}
+
+\clearpage
+\section{Covering specified vertices}\label{s:demands}
+Here \(G\) may be disconnected. Let \(U\subseteq V(G)\) be the vertices
+that must be dominated, and let \(\tau(G,U)\) be the minimum \(|D|\)
+such that \(U\subseteq N(D)\). We assume no vertex in \(U\) is isolated
+and no two leaves in \(U\) are adjacent. The latter assumption rules
+out two-vertex components with both endpoints required.
+
+Write \(L=\{x\in U:d(x)=1\}\), \(s_U=|\{x\in U:d(x)=2\}|\), and set
+\[
+ p_x=|N(x)\cap L|,\qquad M_x=N(x)\setminus L,\qquad q_x=|M_x|.
+\]
+The correction in the following theorem counts certain distinct free
+ends of two-edge paths starting at required leaves. More precisely, put
+\begin{align*}
+ S&=N(L), & R&=\{x\in U:d(x)=2,\ p_x=1\},\\
+ T&=\left(\bigcup_{x\in R} M_x\right)\setminus S, &
+ P&=T\setminus U .
+\end{align*}
+Thus \(P\) counts an endpoint just once, and omits endpoints that are
+already forced. The choice of \(S\cup T\) adapts the support construction
+in \cite[Proposition 4]{geb} to a prescribed demand set.
+
+\begin{theorem}[Specified neighbourhoods]\label{t:partial}
+Under these assumptions,
+\begin{equation}\label{eq:partial}
+ 6\tau(G,U)\le 2n+|U|+2|L|+s_U+|P|\le 3n+2|L|+s_U .
+\end{equation}
+In particular, taking \(U=V(G)\) in a connected graph of order at least
+three gives \eqref{eq:profile}.
+\end{theorem}
+
+\begin{proof}
+Each member of \(S\) is forced by a required leaf. Select \(D_0=S\cup T\).
+The sets \(L,S,T\) are pairwise disjoint. Each member of \(R\) belongs
+to \(S\) and has a unique neighbour outside \(L\). That neighbour lies
+in \(S\cup T\). Thus \(|T|\le|R|\), and every vertex in \(L\cup R\cup T\)
+is adjacent to a member of \(D_0\).
+
+Let \(Z=\{x\in U:q_x=0\}\). For each \(x\in Z\) select one of its
+neighbours. Such a vertex has at least two required leaf neighbours,
+since adjacent required leaves are excluded. Define
+\[
+ Q=V(G)\setminus (L\cup D_0),\qquad
+ J=\{x\in U:q_x>0,\ N(x)\cap D_0=\varnothing\}.
+\]
+Each \(M_x\), \(x\in J\), is a nonempty subset of \(Q\). Apply
+Lemma~\ref{l:mixed} to these rows. Together with the previous selections,
+the resulting transversal covers every demand, including any selected
+vertex that belongs to \(U\). Therefore
+\begin{align}
+ 6\tau(G,U)
+ &\le 6|D_0|+6|Z|+2|Q|+\sum_{x\in J}w(q_x)\notag\\
+ &=2n-2|L|+4|S|+4|T|+6|Z|+\sum_{x\in J}w(q_x).
+ \label{eq:before}
+\end{align}
+Use \(4|T|\le3|R|+|T\cap U|+|P|\). To finish we account for the
+remaining terms one vertex at a time.
+
+\clearpage
+Write \([A]\) for the indicator of a condition \(A\), and set \(w(0)=0\).
+For every vertex \(x\), define
+\[
+ b_x=4[x\in S]+3[x\in R]+[x\in T\cap U]+6[x\in Z]+w(q_x)[x\in J].
+\]
+We claim
+\begin{equation}\label{eq:pointwise}
+ b_x\le 5p_x+[x\in U\setminus L]+[x\in U,\ d(x)=2].
+\end{equation}
+For \(x\notin U\) only the term \(4[x\in S]\) can contribute and it is
+at most \(5p_x\). For \(x\in L\) the cost is zero. The table covers
+all cases left, where \(x\in U\setminus L\) and \(p_x+q_x\ge2\).
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Case & \(b_x\) & Reason the budget suffices\\
+\midrule
+\(x\in T\) & \(1\) & \(x\) sees \(S\) and lies outside \(S\).\\
+\(x\in R\) & \(7\) & \(p_x=q_x=1\), \(d(x)=2\).\\
+\(x\in Z\) & \(10\) & \(p_x\ge2\).\\
+\(x\in J,\ q_x=1\) & \(8\) & \(p_x\ge2\), since \(J\cap R=\varnothing\).\\
+\(x\in J,\ q_x=2\) & \(2+4[p_x>0]\) & Either \(d(x)=2\) or \(p_x\ge1\).\\
+\(x\in J,\ q_x\ge3\) & \(1+4[p_x>0]\) & The base unit pays for the row.\\
+All others & \(4[p_x>0]\) & Each required leaf contributes five.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each required leaf has one neighbour, so \(\sum_x p_x=|L|\).
+Summing \eqref{eq:pointwise} gives
+\(\sum_x b_x\le 4|L|+|U|+s_U\).
+Substitution into \eqref{eq:before} proves the first bound in
+\eqref{eq:partial}. For the second, use \(|P|\le n-|U|\).
+\end{proof}
+
+\subsection{Why the correction is needed}
+In the path \(x\,y\,z\), require just \(x,y\).
+The leaf \(x\) forces \(y\), and \(y\) needs one of \(x,z\).
+Thus \(\tau=2\). Here \(L=\{x\}\), \(s_U=1\) and \(P=\{z\}\).
+The uncorrected right side is \(6+2+2+1=11\), whereas \(6\tau=12\).
+The correction gives equality. Disjoint copies show that its coefficient
+cannot be decreased.
+
+\subsection{Equality at the budget threshold}
+For comparison, the full-demand bound is tight even when the degree sum
+of the leaves and degree-two vertices fits the budget exactly.
+Attach a two-edge path at each vertex of \(C_k\), \(k\ge3\), as in
+\cite[Proposition 6]{geb}. Then \(n=m=3k,\ \ell=s=k\), and \(a=2k\).
+The \(k\) middle vertices of the paths are forced. Each needs a neighbour
+from its own pair of endpoints, and these pairs are disjoint. Taking
+all middle vertices and all original cycle vertices attains \(2k\).
+Thus \(6\gt=12k=3n+2\ell+s\), with \(\ell+2s=m\) and \(\gt=a\).
+At every graph satisfying \(\ell+2s\le m\), Lemma~\ref{l:degree} already
+gives \(\gt\le a\) without any condition on cycles.
+
+\clearpage
+\section{Verification and computation}\label{s:verification}
+\subsection{Formal statement}
+The Lean project imports three unchanged definition modules from
+\cite{formal}. It proves the declaration of entry 298 with the same
+four distinct vertices and four required adjacencies. The definition
+of \(a\) there maximizes cardinality over submultisets of degrees of
+sum at most \(m\). Since the least expensive \(k\) entries are the first
+\(k\) in sorted order, the two definitions agree. The project proves this
+equivalence, including ties, in \texttt{Prefix.lean}.
+
+The source in \texttt{Sharpness.lean} uses Mathlib's non-induced graph
+containment relation for Theorem~\ref{t:cycle}. The other modules prove the
+colour extension, the budget comparison, the specified-demand theorem and
+the transversal lemmas. Lean 4.33.1 with Mathlib v4.33.1 accepts the proof.
+The audit allows only propositional extensionality, classical choice and
+quotient soundness. We replayed the proof from a fresh Lean environment
+with \texttt{leanchecker}. This uses the Lean kernel again.
+
+\subsection{Finite checks}
+We used \texttt{geng -cq} from nauty 2.9.3 \cite{mp} to generate one graph
+per connected isomorphism class at each order below. For each representative
+we checked every subset \(U\), counting symmetric masks separately.
+The fourth column counts graphs. The last counts masks for which omitting
+\(|P|\) in \eqref{eq:partial} would give a false bound.
+
+\newcommand{\hgraphs}{Graphs}
+\newcommand{\hsets}{Demand sets}
+\newcommand{\hneed}{Correction needed}
+\newcommand{\htotal}{Total}
+\input{counts}
+
+The exact computations use two algorithms. For any \(x\in U\ne\varnothing\),
+a cover must choose some neighbour of \(x\), giving the recurrence
+\[
+ f(\varnothing)=0,\qquad f(U)=1+\min_{y\in N(x)} f(U\setminus N(y)).
+\]
+Independently, we enumerated all \(D\), stored the least \(|D|\) at
+\(N(D)\), and took the minimum over supersets of each \(U\). Both methods
+agreed on all masks. The constructive code was also run on every mask
+through order eight. Every check passed. These computations test the
+implementation. None is a hypothesis in the proofs.
+
+\clearpage
+\section{Reproducing a certificate}
+The repository is available at \host. The default Python program constructs
+a witness without optimizing over vertex subsets. It detects a four-cycle
+from two vertices with two common neighbours. When no such pair exists,
+it looks for an odd cycle by breadth-first search. A longer cyclic seed can
+also be supplied in order. To use a cycle of length divisible by four in
+Theorem~\ref{t:cycle}, it suffices to provide one such list.
+
+The algorithm constructs both the smaller repaired class in
+Lemma~\ref{l:seed} and a set from Theorem~\ref{t:partial}, then returns the
+smaller witness. The proofs of Lemmas~\ref{l:three} and~\ref{l:mixed} give
+polynomial-time procedures. Each matching step removes endpoints and each
+transversal reduction removes an element or a row. The optional
+\texttt{--exact} search and the census can take exponential time.
+
+\noindent Run the following from the repository root with Python 3.10 or newer.
+\begin{quote}\small\ttfamily
+python3 code/domination.py examples/cycle8.json > proof.json\\
+python3 code/verify.py examples/cycle8.json proof.json
+\end{quote}
+The verifier reads the original input and checks the returned vertex set
+and inequalities. It makes no claim of optimality.
+
+\medskip
+\noindent\textbf{Provenance.}
+The arguments, software and manuscript were generated with OpenAI Codex.
+This public preprint has not undergone external peer review.
+The catalogue status and priority of the results are separate questions
+from verification of the mathematical statements.
+
+\input{references}
+\end{document}

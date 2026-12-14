@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "demands": 2963088,
+    "graphs": 12111
+  },
+  "nonempty": {
+    "arms": 29145,
+    "forced": 573064,
+    "free_ends": 13423,
+    "partners": 26718,
+    "residual_rows": 2834875,
+    "stars": 6
+  },
+  "steps": {
+    "heavy incidence": 847520,
+    "parallel pair": 775539,
+    "simple pair": 437145,
+    "single triple": 1481276,
+    "triple incidence": 644890,
+    "two-entry row": 954810
+  }
+}

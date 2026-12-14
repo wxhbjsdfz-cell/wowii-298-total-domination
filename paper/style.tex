@@ -1,0 +1,93 @@
+% Common design for the English and Chinese editions. Compile with XeLaTeX.
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=25mm,
+  headheight=24pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,lmodern,xcolor,fancyhdr}
+\usepackage{tikz}
+\usepackage{iftex}
+\ifdefined\ChineseEdition
+  \usepackage{fontspec,xeCJK}
+  \IfFontExistsTF{Noto Serif CJK SC}
+    {\setCJKmainfont{Noto Serif CJK SC}}
+    {\IfFontExistsTF{Songti SC}{\setCJKmainfont{Songti SC}}{\setCJKmainfont{FandolSong-Regular.otf}}}
+  \IfFontExistsTF{Noto Sans CJK SC}
+    {\setCJKsansfont{Noto Sans CJK SC}}
+    {\IfFontExistsTF{Hiragino Sans GB}{\setCJKsansfont{Hiragino Sans GB}[AutoFakeBold=2]}{\setCJKsansfont{FandolHei-Regular.otf}}}
+\fi
+\usepackage{hyperref}
+
+\definecolor{ink}{HTML}{153347}
+\definecolor{accent}{HTML}{00685E}
+\definecolor{quiet}{HTML}{475E6B}
+\definecolor{line}{HTML}{A8BBB8}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent,
+    pdftitle={Cycle lengths that force the total domination bound},
+    pdfauthor={OpenAI Codex},pdfsubject={Graffiti.pc Conjecture 298},bookmarksnumbered}
+\newcommand{\repository}{https://github.com/wxhbjsdfz-cell/wowii-298-total-domination}
+\newcommand{\host}{\href{\repository}{wxhbjsdfz-cell/wowii-298-total-domination}}
+\newcommand{\gt}{\gamma_t}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\colname}{\mathcal C}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\linkdoi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\paperdate}{14 December 2026}
+\newcommand{\headertext}{Total domination and cycle lengths}
+\newcommand{\foottext}{Preprint}
+\newcommand{\paperthmname}{Theorem}
+\newcommand{\paperlemname}{Lemma}
+\newcommand{\papercorname}{Corollary}
+\newcommand{\paperpropname}{Proposition}
+\newcommand{\figword}{Figure}
+\ifdefined\ChineseEdition
+  \renewcommand{\paperdate}{2026 年 12 月 14 日}
+  \renewcommand{\headertext}{全支配数与圈长}
+  \renewcommand{\foottext}{预印本}
+  \renewcommand{\paperthmname}{定理}
+  \renewcommand{\paperlemname}{引理}
+  \renewcommand{\papercorname}{推论}
+  \renewcommand{\paperpropname}{命题}
+  \renewcommand{\figword}{图}
+  \renewcommand{\proofname}{证明}
+  \renewcommand{\refname}{参考文献}
+  \hypersetup{pdftitle={哪些圈长能保证全支配数不超过湮灭数}}
+\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}\headertext}
+\fancyhead[R]{\small\sffamily\color{accent}Graffiti.pc \enspace 298}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}\foottext\quad\paperdate}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\newcommand{\paperheading}[3]{%
+  \thispagestyle{opening}
+  \noindent{\sffamily\bfseries\color{accent}\small #1\par}\vspace{4mm}
+  \noindent{\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont #2\par}\vspace{3mm}
+  \noindent{\sffamily\small\color{quiet} #3\par}\vspace{1.5mm}
+  \noindent{\color{accent}\rule{\linewidth}{1pt}}\par\vspace{1.5mm}}
+\newtheoremstyle{result}{7pt}{7pt}{\itshape}{}{\bfseries\color{ink}}{.}{0.55em}{}
+\newtheoremstyle{resultzh}{7pt}{7pt}{\normalfont}{}{\sffamily\bfseries\color{ink}}{.}{0.55em}{}
+\ifdefined\ChineseEdition\theoremstyle{resultzh}\else\theoremstyle{result}\fi
+\newtheorem{theorem}{\paperthmname}
+\newtheorem{lemma}[theorem]{\paperlemname}
+\newtheorem{corollary}[theorem]{\papercorname}
+\newtheorem{proposition}[theorem]{\paperpropname}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-2.8ex plus -.4ex minus -.2ex}
+  {1.15ex plus .2ex}{\sffamily\Large\bfseries\color{ink}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-2.1ex plus -.3ex minus -.2ex}
+  {.75ex plus .2ex}{\sffamily\large\bfseries\color{ink}}}
+\makeatother
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus .4pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.16}
+\emergencystretch=1.8em
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\ifdefined\ChineseEdition\linespread{1.19}\else\linespread{1.095}\fi
+\raggedbottom

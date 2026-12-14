@@ -1,0 +1,369 @@
+\documentclass[12pt,a4paper]{article}
+\def\ChineseEdition{1}
+\input{style}
+\newcommand{\stageone}{初始染色}
+\newcommand{\stagetwo}{修补之后}
+\begin{document}
+\paperheading{GRAFFITI.PC \enspace / \enspace 猜想 298}%
+  {哪些圈长能保证\\全支配数不超过湮灭数？}%
+  {OpenAI Codex \quad\textperiodcentered\quad \paperdate \quad\textperiodcentered\quad
+   \href{\repository}{证明、代码与数据}}
+
+\noindent\textbf{摘要。}
+给定整数 \(r\ge3\)，如果一个连通图含有长度为 \(r\) 的圈，能否断定其全支配数不超过湮灭数？
+我们证明，恰好在 \(4\mid r\) 时可以作此断定。令 \(r=4\)，再结合一般上界
+\(\gt\le a+1\)，即得 Graffiti.pc 第 298 号猜想。
+证明从圈上的两色染色出发，逐点扩张，用边数和叶子数控制缺少某种颜色的邻域数。
+我们还给出覆盖指定开邻域的度数上界。证明可转化为多项式时间的构造算法，
+并已在 Lean 中对任意有限阶图完成形式化验证。
+
+\section{问题与结论}
+本文讨论有限无向简单图。除非另有说明，\(G\) 连通，顶点数 \(n\ge3\)，边数为 \(m\)。
+记 \(N(x)\) 为顶点 \(x\) 的开邻域，\(d(x)=|N(x)|\)，\(N(D)=\bigcup_{x\in D}N(x)\)。
+若 \(N(D)=V(G)\)，则称 \(D\) 为\textbf{全支配集}。特别地，\(D\) 中的每个顶点也必须
+在 \(D\) 中有邻点。这类集合的最小基数称为\textbf{全支配数}，记作 \(\gt(G)\)。
+把度数排成 \(d_1\le\cdots\le d_n\)，定义\textbf{湮灭数}
+\[
+ a(G)=\max\left\{0\le k\le n:\ \sum_{i=1}^{k}d_i\le m\right\}.
+\]
+记 \(\ell=|\{x:d(x)=1\}|\)，\(s=|\{x:d(x)=2\}|\)。文中的圈允许有弦。
+
+\begin{theorem}\label{t:cycle}
+在所有整数 \(r\ge3\) 中，恰好是 \(4\) 的倍数具有下述性质：
+每个含 \(C_r\) 的连通图都满足 \(\gt(G)\le a(G)\)。
+若 \(4\nmid r\)，则圈本身满足 \(\gt(C_r)=a(C_r)+1\)。
+\end{theorem}
+
+\begin{corollary}[Graffiti.pc 298]\label{t:298}
+对任意 \(n\ge3\) 的连通图，
+\[
+ \gt(G)\le a(G)+\one[\,G\text{ 不含 } C_4\,].
+\]
+\end{corollary}
+
+指示函数取自 2007 年的原题 \cite{wow}，与形式化题面 \cite{formal} 一致。
+文献 \cite{dhh,bj,jak} 先后研究了树、仙人掌图、块图以及最小度为二的图。
+Gebendorfer 的手稿 \cite{geb} 证明了普遍上界 \(\gt\le a+1\) 和一类度数条件下的
+\(\gt\le a\)。第 298 题还要求含四圈时去掉多出的 \(1\)。下文从该圈开始染色来完成这一步。
+
+\clearpage
+\section{从局部染色扩张到全图}\label{s:seed}
+给顶点染两种颜色，允许相邻顶点同色。如果一个顶点的邻点中两种颜色都有，
+就称它\textbf{看见两色}。设 \(S\) 是已染色的非空顶点集，记两端都在 \(S\) 中的边数为 \(e(S)\)。
+
+\begin{lemma}[染色扩张]\label{l:seed}
+设 \(B\subseteq S\)。在 \(S\setminus B\) 中度数 \(d(x)\ne1\) 的顶点里，
+除了至多一个顶点之外，其余都在 \(S\) 内看见两色。
+若有这个例外，它在 \(S\) 内必须恰有一个邻点。则
+\begin{equation}\label{eq:seed}
+ 2\gt(G)+e(S)\le m+\ell+|S|+|B|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+把引理中可能出现的那个例外称为\textbf{待处理点}。每次给一个新顶点染色。
+如果有待处理点 \(x\)，那么 \(x\) 在全图中度数至少为二，必有尚未染色的邻点 \(v\)。
+给 \(v\) 染上与 \(x\) 唯一已染色邻点相反的颜色。
+若没有待处理点，就任选一个与已染色集合相邻的未染色顶点 \(v\)，任意染色。
+由连通性，只要还有未染色的顶点就能继续。
+
+记 \(v\) 的旧邻点数为 \(t\ge1\)。若 \(t\ge2\)，将 \(v\) 加入 \(B\)。
+若 \(t=1\)，此时只有 \(v\) 可能成为待处理点。
+这是因为原来的待处理点若存在，刚刚已看见两色，而原先看见两色的顶点不会失去任何颜色。
+于是引理中的条件在每一步都成立。
+
+记最终的例外集为 \(B_f\)。这时没有待处理点。
+每一步 \(|B|\) 至多增加 \(t-1\)，而初始集合内部以外的每条边恰在较晚染色的端点处计数一次。因此
+\[
+ |B_f|\le |B|+\sum(t-1)=|B|+m-e(S)-(n-|S|).
+\]
+此时只有叶子和 \(B_f\) 中的顶点可能缺少某种颜色。
+每个顶点都有邻点，故至多缺一种颜色。对每个缺色顶点，任选其一个邻点加入缺少的颜色类，
+同时保留它在原颜色类中的资格。修补后的两个颜色类都是全支配集，
+大小之和至多为 \(n+\ell+|B_f|\)。代入即得 \eqref{eq:seed}。
+\end{proof}
+
+\begin{corollary}\label{c:cost}
+总有 \(2\gt\le m+\ell+2\)。若图中含有长度为 \(r\) 的圈，则
+\[
+ 2\gt\le m+\ell+\rho(r),\qquad
+ (\rho(0),\rho(1),\rho(2),\rho(3))=(0,1,2,1),
+\]
+其中 \(\rho\) 以四为周期。
+\end{corollary}
+\begin{proof}
+从一条边开始，将其一端放入 \(B\)，额外代价为 \(2+1-1=2\)。
+若以圈为起点，就按 \(0011\) 重复染位置 \(0,\ldots,r-1\)。
+只有首尾两个位置可能缺色。当 \(r\) 除以四的余数依次为 \(0,1,2,3\) 时，可能缺色的位置
+依次为无、首位、首尾两位、末位。将这些位置放入 \(B\)。
+因 \(e(S)\ge r\)，可得结论。圈上的弦不会削弱这个估计。
+\end{proof}
+
+\clearpage
+\section{从度数估计到湮灭数}\label{s:budget}
+记 \(W=3n+2\ell+s\)。用到 Gebendorfer 的估计
+\begin{equation}\label{eq:profile}
+ 6\gt(G)\le W.
+\end{equation}
+第 \ref{s:demands} 节会从一个更一般的命题重新推出它。
+下面直接比较有序度数列的前后两段。
+
+\begin{lemma}\label{l:degree}
+若 \(6k\le W\) 且 \(k>a(G)\)，则 \(m+\ell<2k\) 且 \(m<\ell+2s\)。
+\end{lemma}
+\begin{proof}
+有 \(1\le k\le n\)。最小的 \(k\) 个度数之和超过 \(m\)，其中最大者为 \(c=d_k\)。
+若 \(c\ge3\)，则所有的 \(1\) 和 \(2\) 都已在这段内。于是
+\[
+ \sum_{i\le k}d_i
+ \le ck-(c-1)\ell-(c-2)s
+ \le c\left(k-\frac{2\ell+s}{3}\right)
+ \le c(n-k)
+ \le \sum_{i>k}d_i.
+\]
+中间用到 \(6k\le W\)。这与总度数为 \(2m\) 矛盾。
+又因 \(G\) 连通且 \(n\ge3\)，不同叶子的关联边不同，故 \(\ell\le m\)，排除 \(c=1\)。
+只剩 \(c=2\)，从而 \(m<2k-\ell\le\ell+2s\)。
+\end{proof}
+
+\begin{proof}[定理 \ref{t:cycle} 与推论 \ref{t:298} 的证明]
+若 \(\gt>a\)，取 \(k=a+1\le\gt\)。
+由 \eqref{eq:profile} 和引理 \ref{l:degree} 得 \(m+\ell\le2a+1\)。
+推论 \ref{c:cost} 给出 \(2\gt\le2a+3\)，故 \(\gt\le a+1\)。事实上
+\begin{equation}\label{eq:test}
+ \gt\le a\quad\Longleftrightarrow\quad 2\gt\le m+\ell.
+\end{equation}
+一方面，除了叶子外每个度数至少为二，故 \(2a\le m+\ell\)。
+另一方面，刚才已经证明 \(\gt>a\) 时 \(2\gt\ge2a+2>m+\ell\)。
+因此含有长度为四的倍数的圈便有 \(\gt\le a\)，第 298 题随之成立。
+
+反过来，\(a(C_r)=\floor{r/2}\)，每个顶点恰能覆盖两个邻点。
+若全支配集 \(D\) 满足 \(|D|\le a(C_r)\)，则必有 \(2|D|=r\)，
+且每个顶点恰有一个邻点在 \(D\) 中。于是 \(C_r[D]\) 是若干条互不相交的边，
+\(|D|\) 为偶数，故 \(4\mid r\)。对其余所有圈长，一般上界给出 \(\gt=a+1\)。
+\end{proof}
+
+\noindent\textbf{两个推论。}
+若 \(m+\ell\) 为偶数，有奇圈也足够，因为 \(2\gt\le m+\ell+1\) 可向下取整到 \(m+\ell\)。
+若 \(\gt>a\)，则由引理 \ref{l:degree} 得 \(m<\ell+2s\)，故 \(s\ge1\)。
+这也给出第 299 题的 \(\gt\le a+s\)，该式已可从 \cite{geb} 推出。
+
+\input{example}
+\noindent{\small\textbf{图 1。} 空心、实心表示两色。顶点 4 看见异色的 0 和 5。
+叶子 5 看不见实心色，故把 4 也加入实心类（双圈）。空心类
+\(\{0,1,4\}\) 的大小为 \(3=a(G)\)。}
+
+\clearpage
+\section{横截集估计}\label{s:trans}
+为证明 \eqref{eq:profile}，先考虑有限集合 \(Q\) 的一族带标号的非空子集 \(E_i\)，
+每个子集称为一行。与每一行都相交的集合叫作横截集。标号不同的行即使内容相同，也按多行计。
+以下给出两个所需引理的完整证明。
+
+\begin{lemma}[三元行，{\cite{tuza,cm}}]\label{l:three}
+若 \(h\) 行各有三个元素，则存在横截集 \(X\) 使 \(4|X|\le |Q|+h\)。
+\end{lemma}
+\begin{proof}
+如果某个元素出现在至少三行中，选中该元素，删去它以及所有含它的行。
+右端至少减少四，足以抵消这次选择。反复操作，直到每个元素至多出现两次。
+沿用 \(Q,h\) 表示剩余的集合和行数。
+
+以各行为顶点建一个多重图。每个出现在两行中的元素给这两行之间连一条边。
+此图无自环，最大度至多为三。记边数为 \(b\)。对元素的出现次数计数，得 \(3h\le|Q|+b\)。
+
+下面构造一个至少含 \(b/4\) 条边的匹配。有重边时，任选重边中的一条加入匹配，
+删去两个端点。每次至多删去 \(3+3-2=4\) 条边。
+进入简单图后，若有度为一或二的顶点就令 \(\epsilon=1\)，否则令 \(\epsilon=0\)。
+每次选取 \(d(u)+d(v)\) 最小的边 \(uv\) 并删去其端点。
+我们断言，每一步 \(b+\epsilon\) 至多减少四，这里的 \(b\) 改指当前边数。
+
+若 \(d(u)+d(v)\le4\)，至多删去三条边。否则不妨设 \(d(u)\le d(v)\)，
+则 \(d(u)\ge2\) 且 \(d(v)=3\)。由最小性，\(u\) 的另一个邻点 \(w\) 的度必为三。
+它失去一条或两条边，故新的 \(\epsilon=1\)。
+度数和为五时删去四条边，为六时删去五条边，但后一种情形中原来的 \(\epsilon=0\)。
+逐步求和即得所需的匹配下界。
+
+对每对匹配的行选取对应的公共元素，再从每个尚未匹配的行中任选一个元素。
+所选元素总数至多为 \(h-b/4\le (h+|Q|)/4\)。
+\end{proof}
+
+\begin{lemma}[混合行，Gebendorfer {\cite[引理 2]{geb}}]\label{l:mixed}
+令 \(w(1)=4,\ w(2)=2,\ w(j)=1\ (j\ge3)\)。
+则存在横截集 \(X\) 使 \(6|X|\le\Phi=2|Q|+\sum_i w(|E_i|)\)。
+\end{lemma}
+\begin{proof}
+先把多于三个元素的行缩至三个。元素的负载是含它的各行的权重之和，记为 \(L(u)\)。
+一旦某元素负载至少为四，选中并删去它以及所有含它的行，\(\Phi\) 至少减少六。
+否则不存在单元行，每个元素也至多属于一个二元行。
+若有二元行 \(\{u,v\}\)，设 \(L(u)\ge L(v)\)，选中 \(u\)，删去 \(u,v\) 和所有含 \(u\) 的行。
+其余含 \(v\) 的行都从三元行变为二元行，增加的总权重至多为 \(L(v)-2\)。
+因此净减少至少为 \(4+L(u)-(L(v)-2)\ge6\)。重复上述步骤。
+最后只剩三元行且负载都至多为三时，\(h\le|Q|\)。
+由引理 \ref{l:three}，剩余部分有 \(6|X|\le3(|Q|+h)/2\le2|Q|+h\)。
+加回先前所选的元素即可。
+\end{proof}
+
+\clearpage
+\section{覆盖指定顶点}\label{s:demands}
+本节允许 \(G\) 不连通。指定需要支配的顶点集 \(U\subseteq V(G)\)，
+记使得 \(U\subseteq N(D)\) 的最小 \(|D|\) 为 \(\tau(G,U)\)。
+假设 \(U\) 中没有孤立点，也没有两个相邻的叶子。后一条件排除了两个端点
+都在 \(U\) 中的二阶连通分量。
+
+写 \(L=\{x\in U:d(x)=1\}\)，\(s_U=|\{x\in U:d(x)=2\}|\)，并令
+\[
+ p_x=|N(x)\cap L|,\qquad M_x=N(x)\setminus L,\qquad q_x=|M_x|.
+\]
+从 \(L\) 中的叶子出发，沿两条边有时会到达一个不需要支配、也未被强制选中的端点。
+下述定理中的修正项只计算其中满足特定条件的端点。具体地，令
+\begin{align*}
+ S&=N(L), & R&=\{x\in U:d(x)=2,\ p_x=1\},\\
+ T&=\left(\bigcup_{x\in R} M_x\right)\setminus S, &
+ P&=T\setminus U .
+\end{align*}
+同一端点在 \(P\) 中只计一次。\(S\cup T\) 的选择沿用并推广了
+\cite[命题 4]{geb} 中从叶子的邻点出发的构造。
+
+\begin{theorem}[指定开邻域]\label{t:partial}
+在上述条件下，
+\begin{equation}\label{eq:partial}
+ 6\tau(G,U)\le 2n+|U|+2|L|+s_U+|P|\le 3n+2|L|+s_U .
+\end{equation}
+特别地，在至少有三个顶点的连通图中取 \(U=V(G)\)，即得 \eqref{eq:profile}。
+\end{theorem}
+
+\begin{proof}
+每个 \(S\) 中的顶点都被某个指定的叶子强制选中。先取 \(D_0=S\cup T\)。
+集合 \(L,S,T\) 两两不交。每个 \(R\) 中的顶点属于 \(S\)，在 \(L\) 外有唯一邻点，
+且该邻点在 \(S\cup T\) 中。因此 \(|T|\le|R|\)，且 \(L\cup R\cup T\) 中的顶点都已被 \(D_0\) 支配。
+
+令 \(Z=\{x\in U:q_x=0\}\)，对每个 \(x\in Z\) 选一个邻点。
+由于指定叶子不能相邻，每个这样的 \(x\) 至少有两个指定叶子作邻点。令
+\[
+ Q=V(G)\setminus (L\cup D_0),\qquad
+ J=\{x\in U:q_x>0,\ N(x)\cap D_0=\varnothing\}.
+\]
+对于 \(x\in J\)，\(M_x\) 是 \(Q\) 的非空子集。对这些行应用引理 \ref{l:mixed}。
+所得横截集与此前的选择一起支配了 \(U\) 中的所有顶点，包括其中已选中的顶点。于是
+\begin{align}
+ 6\tau(G,U)
+ &\le 6|D_0|+6|Z|+2|Q|+\sum_{x\in J}w(q_x)\notag\\
+ &=2n-2|L|+4|S|+4|T|+6|Z|+\sum_{x\in J}w(q_x).
+ \label{eq:before}
+\end{align}
+用 \(4|T|\le3|R|+|T\cap U|+|P|\) 代入。下面逐点估计其余各项。
+
+\clearpage
+用 \([A]\) 表示条件 \(A\) 的指示函数，补定义 \(w(0)=0\)。对每个顶点 \(x\)，令
+\[
+ b_x=4[x\in S]+3[x\in R]+[x\in T\cap U]+6[x\in Z]+w(q_x)[x\in J].
+\]
+我们断言
+\begin{equation}\label{eq:pointwise}
+ b_x\le 5p_x+[x\in U\setminus L]+[x\in U,\ d(x)=2].
+\end{equation}
+若 \(x\notin U\)，只有 \(4[x\in S]\) 可能非零，且至多为 \(5p_x\)。
+若 \(x\in L\)，则 \(b_x=0\)。其余情形中有 \(x\in U\setminus L\) 且 \(p_x+q_x\ge2\)，逐项见下表。
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+情形 & \(b_x\) & 估计的依据\\
+\midrule
+\(x\in T\) & \(1\) & \(x\) 在 \(S\) 外，有邻点在 \(S\) 中。\\
+\(x\in R\) & \(7\) & \(p_x=q_x=1\)，且 \(d(x)=2\)。\\
+\(x\in Z\) & \(10\) & \(p_x\ge2\)。\\
+\(x\in J,\ q_x=1\) & \(8\) & \(J\cap R=\varnothing\)，故 \(p_x\ge2\)。\\
+\(x\in J,\ q_x=2\) & \(2+4[p_x>0]\) & \(d(x)=2\) 或 \(p_x\ge1\)。\\
+\(x\in J,\ q_x\ge3\) & \(1+4[p_x>0]\) & 一行只计一个单位。\\
+其余情形 & \(4[p_x>0]\) & 每个指定叶子贡献五个单位。\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+每个指定叶子只有一个邻点，故 \(\sum_x p_x=|L|\)。
+将 \eqref{eq:pointwise} 对所有顶点求和，得到
+\(\sum_x b_x\le 4|L|+|U|+s_U\)。
+代入 \eqref{eq:before} 即得 \eqref{eq:partial} 中第一个不等式。
+再用 \(|P|\le n-|U|\) 即得第二个。
+\end{proof}
+
+\subsection{为什么修正项不可省去}
+在三点路径 \(x\,y\,z\) 中，只要求支配 \(x,y\)。
+叶子 \(x\) 强制选中 \(y\)，而支配 \(y\) 又必须选中 \(x,z\) 之一，故 \(\tau=2\)。
+此时 \(L=\{x\}\)，\(s_U=1\)，\(P=\{z\}\)。
+若删去修正项，右端为 \(6+2+2+1=11\)，而 \(6\tau=12\)。
+加上修正项正好取等号。取若干个互不相交的副本可见，\(|P|\) 的系数也不能再降低。
+
+\subsection{度数和恰好达到边数时的等号例子}
+即使所有叶子和二度顶点的度数之和恰好等于边数，全图的上界仍可取等号。
+按 \cite[命题 6]{geb}，在 \(C_k\)（\(k\ge3\)）每个顶点上各接一条长为二的路径。
+这时 \(n=m=3k,\ \ell=s=k,\ a=2k\)。
+每条新路径的中点都必须选中，且还要从该路径的两个端点中至少选一个。
+这些端点对互不相交。取全部中点和原圈的全部顶点即可达到 \(2k\)。
+所以 \(6\gt=12k=3n+2\ell+s\)，同时 \(\ell+2s=m\) 且 \(\gt=a\)。
+一般地，只要 \(\ell+2s\le m\)，引理 \ref{l:degree} 便保证 \(\gt\le a\)，无需对圈作任何限制。
+
+\clearpage
+\linespread{1.115}\selectfont
+\section{形式化验证与计算}\label{s:verification}
+\subsection{与原题的对应}
+Lean 项目直接导入了 \cite{formal} 的三个定义模块，未改动其中的内容。
+第 298 题的定理声明保留了四个互异顶点和四条必须存在的边。
+该题面把 \(a\) 定义为度数多重集中总和不超过 \(m\) 的子多重集的最大基数。
+给定 \(k\)，所需度数和最小的选择就是排序后的前 \(k\) 项，因此两种定义一致。
+文件 \texttt{Prefix.lean} 证明了这一等价性，包含度数重复的情形。
+
+\texttt{Sharpness.lean} 使用 Mathlib 的一般子图包含关系来表述并证明定理 \ref{t:cycle}。
+其他模块证明了染色扩张、度数比较、指定开邻域定理与横截集引理。
+Lean 4.33.1 和 Mathlib v4.33.1 接受了这些证明。依赖检查只允许命题外延性、
+经典选择和商类型的可靠性公理。我们还用 \texttt{leanchecker} 从全新环境重放了证明。
+这次重放仍采用 Lean 内核。
+
+\subsection{有限检验}
+使用 nauty 2.9.3 \cite{mp} 中的 \texttt{geng -cq}，对下表所列的每个阶数，
+每个连通图同构类取一个代表。对每个代表枚举全部 \(U\)，不合并对称的顶点子集。
+第四列按图计数，末列按指定集计数，表示若省去 \eqref{eq:partial} 中的 \(|P|\)，
+会使第一个不等式失效的指定集数。
+
+\newcommand{\hgraphs}{图数}
+\newcommand{\hsets}{指定集数}
+\newcommand{\hneed}{需修正的指定集数}
+\newcommand{\htotal}{合计}
+\input{counts}
+
+精确值由两种算法交叉计算。其一，对任意非空 \(U\) 和 \(x\in U\)，
+覆盖集必须包含 \(x\) 的某个邻点，从而有递推式
+\[
+ f(\varnothing)=0,\qquad f(U)=1+\min_{y\in N(x)} f(U\setminus N(y)).
+\]
+其二，枚举所有 \(D\)，在 \(N(D)\) 处记录最小的 \(|D|\)，然后对每个 \(U\) 的所有超集取最小值。
+两种算法在全部指定集上结果一致。对三至八阶的所有代表及其全部指定集，
+还运行了构造算法。所有检查均通过。有限检验用于检查实现，数学证明不依赖这些计算。
+
+\clearpage
+\section{复现一个可核验的解}
+仓库地址为 \host。
+默认的 Python 程序直接构造符合上界的顶点集。程序先查找一对具有至少两个公共邻点的顶点，
+由此识别四圈。若找不到这样的顶点对，再用广度优先搜索寻找奇圈。
+用户也可以按环绕顺序给出一个更长的圈。要应用定理 \ref{t:cycle}，
+给出一个长度为四的倍数的圈即可。
+
+程序分别按引理 \ref{l:seed} 生成修补后的较小颜色类，按定理 \ref{t:partial} 构造另一组解，
+再返回其中较小者。引理 \ref{l:three} 与 \ref{l:mixed} 中的构造均为多项式时间。
+匹配步骤会删去边的端点，横截集的化简步骤会删去元素或行。
+可选的 \texttt{--exact} 精确搜索和穷举检验可能耗费指数时间。
+
+用 Python 3.10 或更新版本，在仓库根目录运行
+\begin{quote}\small\ttfamily
+python3 code/domination.py examples/cycle8.json > proof.json\\
+python3 code/verify.py examples/cycle8.json proof.json
+\end{quote}
+验证器读取原始输入，核对输出顶点集和相应的不等式。它不验证最优性。
+
+\medskip
+\noindent\textbf{来源说明。}
+证明、程序和文稿由 OpenAI Codex 生成。这份公开预印本尚未经过外部同行评审。
+形式化验证针对数学命题本身，题库状态与学术优先权需另行核实。
+
+\input{references}
+\end{document}
