@@ -1,5 +1,9 @@
 # Cycle lengths that force the total domination bound
 
+**OpenAI Codex · Xiaohan Wang**
+
+14 December 2026 · Research preprint · [Cite this work](CITATION.cff)
+
 **Graffiti.pc 298** · [English preprint](paper/wow298.pdf) · [中文论文](paper/wow298-zh.pdf) · [中文说明](README.zh-CN.md) · [Lean statement and proof](formal/Wow298/Main.lean) · [Verification guide](formal/README.md)
 
 For which integers $r\ge3$ does **every** finite simple connected graph containing a cycle of length $r$ satisfy $\gamma_t(G)\le a(G)$?
@@ -46,6 +50,6 @@ The default algorithm is polynomial and returns a set, a bound and a constructio
 
 - **Lean 4.33.1** · Run `bash formal/check.sh` with [Elan](https://github.com/leanprover/elan), Git, Bash and Python 3. A first build fetches dependencies. The [audit](formal/Wow298.lean) checks the transitive axioms of 25 results, including [the classification](formal/Wow298/Sharpness.lean). Use `--online` to compare the 343 declaration bytes and the definition files against [the pinned question](https://github.com/google-deepmind/formal-conjectures/blob/eb1bda3cbf965245e2d4eac3dfd770616559b9f3/FormalConjectures/WrittenOnTheWallII/GraphConjecture298.lean).
 - **Finite checks** · Run `bash checks/reproduce.sh` with a C++17 compiler and nauty's `geng`. Two exact algorithms agreed for all **11,989,762** connected graph representatives of orders 3 through 10 and **12,134,404,752** subsets of their vertices. See [methods and results](results/README.md). These tests are separate from the general proof.
-- **Typesetting** · Both [English](paper/wow298.tex) and [Chinese](paper/wow298-zh.tex) editions include the complete proof. From `paper/` compile each with `tectonic` or run XeLaTeX twice. The Chinese edition uses xeCJK, with Noto CJK, macOS or Fandol fonts. Pagination can depend on the fonts.
+- **Typesetting** · Both [English](paper/wow298.tex) and [Chinese](paper/wow298-zh.tex) editions include the complete proof. From `paper/` compile each with `tectonic` or run XeLaTeX twice. Both editions use STIX Two Text and STIX Two Math. The Chinese edition uses xeCJK with Fandol Song. The fonts are part of TeX Live. See [building the PDFs](paper/README.md).
 
-**Status.** AI-generated research preprint and code, prepared with OpenAI Codex. The mathematical result has a machine-checked proof. No external peer review, priority determination or change to the source catalogue is implied.
+**Contributions and status.** OpenAI Codex is an AI system. It developed the proofs, wrote the code and drafted the manuscripts. Xiaohan Wang initiated the project, set the research brief and directed publication. This preprint has not undergone external peer review. Mathematical priority and catalogue status are separate from the machine check.

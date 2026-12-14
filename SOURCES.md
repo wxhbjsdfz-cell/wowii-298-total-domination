@@ -2,7 +2,7 @@
 
 ## Source of the problem
 
-The [University of Houston–Downtown catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/) maintains Ermelinda DeLaVina's *Written on the Wall II* list of Graffiti.pc conjectures. We used the record with numeric ID 298 and announcement date 1 March 2007. At the time of the check on 14 December 2026 (Shanghai time), the record had status `open`. The live catalogue may change. Definitions 94, 89 and 73 respectively specify total domination, the sorted-degree annihilation number and the indicator of having **no** four-cycle. The last definition allows chords.
+The [University of Houston–Downtown catalogue](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/) maintains Ermelinda DeLaViña's *Written on the Wall II* list of Graffiti.pc conjectures. We used the record with numeric ID 298 and announcement date 1 March 2007. At the time of the check on 14 December 2026 (Shanghai time), the record had status `open`. The live catalogue may change. Definitions 94, 89 and 73 respectively specify total domination, the sorted-degree annihilation number and the indicator of having **no** four-cycle. The last definition allows chords.
 
 | Catalogue file | SHA-256 observed |
 | --- | --- |
@@ -26,4 +26,4 @@ Jonas J. Gebendorfer's *A mixed transversal bound and the total-domination–ann
 
 The three source files in [formal/official](formal/official) are unmodified copies from the pinned Formal Conjectures revision. Copyright 2026 The Formal Conjectures Authors. The corresponding [Apache License 2.0](formal/official/LICENSE) is included. The same attribution applies to the theorem declaration in [Main.lean](formal/Wow298/Main.lean). That file supplies a proof and additional results in place of the original open problem and uses local imports. The upstream problem file itself is not imported. Mathlib, Lean and nauty are external dependencies.
 
-The proof development, manuscripts and accompanying implementation in this repository were generated with OpenAI Codex. Hosting the repository does not imply authorship or endorsement by any named individual or institution. The preprint has not undergone external peer review.
+The byline is **OpenAI Codex, Xiaohan Wang**. OpenAI Codex is an AI system that developed the proofs, wrote the code and drafted the manuscripts. Xiaohan Wang initiated the project, set the research brief and directed publication. The byline records contributions to this GitHub preprint. It does not imply institutional endorsement or peer review.

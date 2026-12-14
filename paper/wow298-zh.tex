@@ -4,19 +4,18 @@
 \newcommand{\stageone}{初始染色}
 \newcommand{\stagetwo}{修补之后}
 \begin{document}
-\paperheading{GRAFFITI.PC \enspace / \enspace 猜想 298}%
+\paperheading{Graffiti.pc \enspace\textperiodcentered\enspace 第 298 号猜想}%
   {哪些圈长能保证\\全支配数不超过湮灭数？}%
-  {OpenAI Codex \quad\textperiodcentered\quad \paperdate \quad\textperiodcentered\quad
-   \href{\repository}{证明、代码与数据}}
+  {证明、代码与数据}
 
-\noindent\textbf{摘要。}
+\begin{paperabstract}
 给定整数 \(r\ge3\)，如果一个连通图含有长度为 \(r\) 的圈，能否断定其全支配数不超过湮灭数？
 我们证明，恰好在 \(4\mid r\) 时可以作此断定。令 \(r=4\)，再结合一般上界
 \(\gt\le a+1\)，即得 Graffiti.pc 第 298 号猜想。
 证明从圈上的两色染色出发，逐点扩张，用边数和叶子数控制缺少某种颜色的邻域数。
 我们还给出覆盖指定开邻域的度数上界。证明可转化为多项式时间的构造算法，
 并已在 Lean 中对任意有限阶图完成形式化验证。
-
+\end{paperabstract}
 \section{问题与结论}
 本文讨论有限无向简单图。除非另有说明，\(G\) 连通，顶点数 \(n\ge3\)，边数为 \(m\)。
 记 \(N(x)\) 为顶点 \(x\) 的开邻域，\(d(x)=|N(x)|\)，\(N(D)=\bigcup_{x\in D}N(x)\)。
@@ -304,7 +303,7 @@ Gebendorfer 的手稿 \cite{geb} 证明了普遍上界 \(\gt\le a+1\) 和一类�
 一般地，只要 \(\ell+2s\le m\)，引理 \ref{l:degree} 便保证 \(\gt\le a\)，无需对圈作任何限制。
 
 \clearpage
-\linespread{1.115}\selectfont
+\linespread{1.085}\selectfont
 \section{形式化验证与计算}\label{s:verification}
 \subsection{与原题的对应}
 Lean 项目直接导入了 \cite{formal} 的三个定义模块，未改动其中的内容。
@@ -361,9 +360,10 @@ python3 code/verify.py examples/cycle8.json proof.json
 验证器读取原始输入，核对输出顶点集和相应的不等式。它不验证最优性。
 
 \medskip
-\noindent\textbf{来源说明。}
-证明、程序和文稿由 OpenAI Codex 生成。这份公开预印本尚未经过外部同行评审。
-形式化验证针对数学命题本身，题库状态与学术优先权需另行核实。
+\noindent\textbf{贡献与状态。}
+人工智能系统 OpenAI Codex 完成了证明推导、程序编写和论文起草。
+Xiaohan Wang 发起项目、确定研究方向并指导发布。
+本预印本尚未经过外部同行评审。研究优先权和题库状态需另行核实。
 
 \input{references}
 \end{document}

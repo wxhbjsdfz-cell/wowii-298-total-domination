@@ -3,12 +3,11 @@
 \newcommand{\stageone}{Seed}
 \newcommand{\stagetwo}{Repaired}
 \begin{document}
-\paperheading{GRAFFITI.PC \enspace / \enspace CONJECTURE 298}%
-  {Cycle lengths that force the total\\domination bound \(\boldsymbol{\gt(G)\le a(G)}\)}%
-  {OpenAI Codex \quad\textperiodcentered\quad \paperdate \quad\textperiodcentered\quad
-   \href{\repository}{Proof, code and data}}
+\paperheading{Graffiti.pc \enspace\textperiodcentered\enspace Conjecture 298}%
+  {Cycle lengths that force the total\\domination bound \(\gt(G)\le a(G)\)}%
+  {Proof, code and data}
 
-\noindent\textbf{Abstract.}
+\begin{paperabstract}
 We prove that the presence of a cycle of length \(r\) forces the total domination
 number of a connected graph to be at most its annihilation number exactly
 when \(4\mid r\). The case \(r=4\), together with the general bound
@@ -18,7 +17,7 @@ neighbourhood with an edge or a leaf. We also prove a degree bound for
 covering any specified set of open neighbourhoods. The proof gives
 polynomial-time constructions. A Lean formalization checks the results
 for arbitrary finite order.
-
+\end{paperabstract}
 \section{The question}
 All graphs are finite, simple and undirected. Unless stated otherwise, \(G\)
 is connected with \(n\ge3\) vertices and \(m\) edges. Write \(N(x)\) for
@@ -34,7 +33,7 @@ Set \(\ell=|\{x:d(x)=1\}|\) and \(s=|\{x:d(x)=2\}|\).
 A cycle may have chords.
 
 \begin{theorem}\label{t:cycle}
-The lengths \(r\ge3\) for which \emph{every} connected graph
+The lengths \(r\ge3\) for which every connected graph
 containing \(C_r\) satisfies \(\gt(G)\le a(G)\) are exactly the multiples of four.
 If \(4\nmid r\), the cycle \(C_r\) itself satisfies
 \(\gt(C_r)=a(C_r)+1\).
@@ -50,7 +49,7 @@ For \(n\ge3\),
 The indicator is as defined in the 2007 entry of the register \cite{wow} and agrees with
 the formal statement \cite{formal}. The related inequality \(\gt\le a+1\)
 was studied for trees \cite{dhh}, cactus and block graphs \cite{bj}, and
-minimum degree two \cite{jak}. Gebendorfer's manuscript \cite{geb}
+graphs of minimum degree two \cite{jak}. Gebendorfer's manuscript \cite{geb}
 proves the general \(a+1\) bound and the high-degree case of \(\gt\le a\).
 For entry 298 one must also drop the extra unit when a four-cycle
 is present. We do so by starting the colouring on that cycle.
@@ -400,8 +399,8 @@ implementation. None is a hypothesis in the proofs.
 
 \clearpage
 \section{Reproducing a certificate}
-The repository is available at \host. The default Python program constructs
-a witness without optimizing over vertex subsets. It detects a four-cycle
+The \href{\repository}{public repository} includes a Python program that constructs
+a witness directly. It detects a four-cycle
 from two vertices with two common neighbours. When no such pair exists,
 it looks for an odd cycle by breadth-first search. A longer cyclic seed can
 also be supplied in order. To use a cycle of length divisible by four in
@@ -423,11 +422,11 @@ The verifier reads the original input and checks the returned vertex set
 and inequalities. It makes no claim of optimality.
 
 \medskip
-\noindent\textbf{Provenance.}
-The arguments, software and manuscript were generated with OpenAI Codex.
-This public preprint has not undergone external peer review.
-The catalogue status and priority of the results are separate questions
-from verification of the mathematical statements.
+\noindent\textbf{Contributions and status.}
+OpenAI Codex, an AI system, developed the proofs, wrote the code and drafted
+the manuscript. Xiaohan Wang initiated the project, set the research brief
+and directed publication. This preprint has not undergone external peer
+review. We make no claim of priority or of a change to the catalogue.
 
 \input{references}
 \end{document}

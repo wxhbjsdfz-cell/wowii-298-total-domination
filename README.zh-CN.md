@@ -1,5 +1,9 @@
 # 哪些圈长能保证全支配数不超过湮灭数？
 
+**OpenAI Codex · Xiaohan Wang**
+
+2026 年 12 月 14 日 · 数学预印本 · [引用信息](CITATION.cff)
+
 [中文论文](paper/wow298-zh.pdf) · [英文论文](paper/wow298.pdf) · [English overview](README.md) · [Lean 主定理](formal/Wow298/Main.lean) · [复核指南](formal/README.md)
 
 **答案是四的倍数。** 只知道一个连通图含有长度为 $r$ 的圈，什么时候一定能断定 $\gamma_t(G)\le a(G)$？对每个整数 $r\ge3$，这个推断对所有这样的图成立，当且仅当 $4\mid r$。其余长度的圈本身就满足 $\gamma_t(C_r)=a(C_r)+1$。
@@ -49,6 +53,6 @@ python3 checks/test_proof.py
 
 - 用 `bash formal/check.sh` 编译 Lean 4.33.1 项目、检查 25 条结论的公理依赖并重放证明。加 `--online` 可与指定版本的上游文件逐字节对照。参见[证明文件对应表](formal/README.md)。
 - 用 `bash checks/reproduce.sh` 复算[两份实验数据](results/README.md)，需要 nauty 的 `geng` 和支持 C++17 的编译器。三至十阶的 11,989,762 个连通图同构类共对应 12,134,404,752 个顶点子集。两种独立的精确算法在这些输入上全部一致。一般性证明不依赖有限枚举。
-- 进入 `paper/` 目录，用 Tectonic 或 XeLaTeX 编译两份 .tex 主文件。中文排版需要 xeCJK 和可用的中文字体。
+- 进入 `paper/` 目录，用 Tectonic 或 XeLaTeX 编译两份 .tex 主文件。两版均使用 STIX Two Text 和 STIX Two Math，中文使用 xeCJK 和 Fandol 宋体。[排版说明](paper/README.md)列出编译命令。
 
-论文和代码由 OpenAI Codex 生成，作为预印本公开，尚未经过外部同行评审。形式化验证能核对所述数学结论，不能决定研究优先权或原题库的收录状态。
+**贡献与状态。** 人工智能系统 OpenAI Codex 完成了证明推导、程序编写和论文起草。Xiaohan Wang 发起项目、确定研究方向并指导发布。本预印本尚未经过外部同行评审。形式化验证针对数学命题本身，不能决定研究优先权或原题库的收录状态。
